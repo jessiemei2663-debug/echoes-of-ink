@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SilkTeaStudio · 秋季系列 · 二十四节气</title>
+<style>
+  :root {
+    --autumn-deep:    #1a0e06;
+    --autumn-bark:    #2c1810;
+    --autumn-rust:    #8b3a1a;
+    --autumn-ember:   #c0541a;
+    --autumn-amber:   #c8860a;
+    --autumn-gold:    #e8a020;
+    --autumn-ochre:   #d4892a;
+    --autumn-cream:   #f5ecd8;
+    --autumn-mist:    #e8dcc8;
+    --ink:            #1a0e06;
+    --paper:          #f5ecd8;
+    --seal:           #8b1a1a;
+
+    --radius: 2px;
+    --transition: 0.35s ease;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', 'Songti SC', serif;
+    background: var(--autumn-deep);
+    color: var(--autumn-cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── STICKY NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    background: rgba(26, 14, 6, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 134, 10, 0.25);
+  }
+
+  .nav-logo {
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--autumn-amber);
+    text-decoration: none;
+    font-weight: normal;
+  }
+
+  .nav-seasons {
+    display: flex; gap: 0.25rem;
+  }
+
+  .season-tab {
+    padding: 0.3rem 1rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(245, 236, 216, 0.55);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+
+  .season-tab:hover { color: var(--autumn-cream); border-color: rgba(200, 134, 10, 0.4); }
+  .season-tab.active {
+    color: var(--autumn-amber);
+    border-color: var(--autumn-amber);
+    background: rgba(200, 134, 10, 0.12);
+  }
+
+  /* ─── COUNTDOWN STRIP ─── */
+  .countdown-strip {
+    position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    height: 36px;
+    background: linear-gradient(135deg, var(--autumn-rust) 0%, var(--autumn-bark) 100%);
+    border-bottom: 1px solid rgba(200, 134, 10, 0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: rgba(245, 236, 216, 0.9);
+  }
+
+  .countdown-strip .accent { color: var(--autumn-gold); font-weight: bold; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 100px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, rgba(139, 58, 26, 0.25) 0%, transparent 70%),
+                linear-gradient(180deg, #0d0804 0%, #1a0e06 40%, #120a04 100%);
+  }
+
+  /* Falling leaves */
+  .leaves-container {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+
+  .leaf {
+    position: absolute;
+    top: -60px;
+    font-size: 1.4rem;
+    animation: fall linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.8; }
+    25%  { transform: translateY(25vh) rotate(90deg) translateX(20px); }
+    50%  { transform: translateY(50vh) rotate(180deg) translateX(-15px); opacity: 0.6; }
+    75%  { transform: translateY(75vh) rotate(270deg) translateX(25px); }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(-10px); opacity: 0; }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    color: var(--autumn-amber);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-title .zh { color: var(--autumn-cream); display: block; }
+  .hero-title .en {
+    color: var(--autumn-amber);
+    font-size: 0.38em;
+    letter-spacing: 0.3em;
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    max-width: 560px;
+    text-align: center;
+    color: rgba(245, 236, 216, 0.7);
+    font-size: 1rem;
+    line-height: 1.9;
+    margin: 1.5rem 0 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .btn-primary {
+    padding: 0.9rem 2.5rem;
+    background: linear-gradient(135deg, var(--autumn-rust), var(--autumn-ember));
+    color: var(--autumn-cream);
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(139, 58, 26, 0.5);
+  }
+
+  .btn-outline {
+    padding: 0.9rem 2.5rem;
+    border: 1px solid var(--autumn-amber);
+    color: var(--autumn-amber);
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+
+  .btn-outline:hover {
+    background: rgba(200, 134, 10, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem;
+    left: 50%; transform: translateX(-50%);
+    color: rgba(245, 236, 216, 0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    animation: breathe 2.5s ease-in-out infinite;
+  }
+
+  @keyframes breathe { 0%,100%{opacity:0.4} 50%{opacity:0.9} }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 6rem 2rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--autumn-amber);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--autumn-cream);
+  }
+
+  .section-desc {
+    max-width: 600px;
+    color: rgba(245, 236, 216, 0.65);
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+
+  .section-header { margin-bottom: 4rem; }
+
+  /* ─── INTERLUDE QUOTE ─── */
+  .interlude {
+    background: linear-gradient(135deg, rgba(139, 58, 26, 0.15) 0%, rgba(44, 24, 16, 0.6) 100%);
+    border-left: 3px solid var(--autumn-rust);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .interlude blockquote {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-style: italic;
+    color: var(--autumn-cream);
+    max-width: 700px;
+    margin: 0 auto 1rem;
+    line-height: 1.6;
+  }
+
+  .interlude cite {
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+    color: var(--autumn-amber);
+  }
+
+  /* ─── SOLAR TERM CARDS ─── */
+  .cards-section {
+    background: rgba(0,0,0,0.2);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .term-card {
+    background: linear-gradient(145deg, rgba(44, 24, 16, 0.8), rgba(26, 14, 6, 0.9));
+    border: 1px solid rgba(200, 134, 10, 0.15);
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .term-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--card-accent, rgba(139, 58, 26, 0.08));
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .term-card:hover { transform: translateY(-6px); border-color: rgba(200, 134, 10, 0.45); }
+  .term-card:hover::before { opacity: 1; }
+  .term-card.revealed { opacity: 1; transform: translateY(0); }
+
+  .card-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .card-names {
+    margin-bottom: 0.5rem;
+    display: flex; align-items: baseline; gap: 0.6rem;
+  }
+
+  .card-zh {
+    font-size: 1.6rem;
+    color: var(--autumn-cream);
+    font-weight: normal;
+  }
+
+  .card-en {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--autumn-amber);
+    text-transform: uppercase;
+  }
+
+  .card-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: rgba(245, 236, 216, 0.45);
+    margin-bottom: 1.2rem;
+  }
+
+  .card-story {
+    font-size: 0.9rem;
+    color: rgba(245, 236, 216, 0.75);
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-philosophy {
+    font-size: 0.82rem;
+    color: var(--autumn-amber);
+    font-style: italic;
+    border-top: 1px solid rgba(200, 134, 10, 0.2);
+    padding-top: 1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .card-price { font-size: 1.1rem; color: var(--autumn-gold); }
+
+  .card-buy {
+    padding: 0.5rem 1.4rem;
+    background: transparent;
+    border: 1px solid;
+    border-color: var(--card-btn-color, var(--autumn-rust));
+    color: var(--card-btn-color, var(--autumn-rust));
+    font-family: inherit;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .card-buy:hover {
+    background: var(--card-btn-color, var(--autumn-rust));
+    color: var(--autumn-cream);
+    transform: translateY(-2px);
+  }
+
+  /* ─── MOON SECTION ─── */
+  .moon-section {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 0%, rgba(200, 134, 10, 0.12) 0%, transparent 70%);
+    padding: 7rem 2rem;
+  }
+
+  .moon-glyph {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 1.5rem;
+    animation: moonGlow 4s ease-in-out infinite;
+  }
+
+  @keyframes moonGlow {
+    0%,100% { filter: drop-shadow(0 0 8px rgba(232, 160, 32, 0.3)); }
+    50%      { filter: drop-shadow(0 0 24px rgba(232, 160, 32, 0.7)); }
+  }
+
+  .moon-verse {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: rgba(245, 236, 216, 0.85);
+    font-style: italic;
+    line-height: 2;
+    max-width: 500px;
+    margin: 0 auto 0.8rem;
+  }
+
+  .moon-attr {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--autumn-amber);
+  }
+
+  /* ─── STATS RIBBON ─── */
+  .stats-ribbon {
+    display: flex; flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--autumn-bark) 0%, rgba(26,14,6,0.95) 100%);
+    border-top: 1px solid rgba(200,134,10,0.2);
+    border-bottom: 1px solid rgba(200,134,10,0.2);
+  }
+
+  .stat-item {
+    flex: 1; min-width: 180px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-right: 1px solid rgba(200,134,10,0.15);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .stat-item:last-child { border-right: none; }
+  .stat-item.revealed { opacity: 1; transform: translateY(0); }
+
+  .stat-num {
+    font-size: 2.4rem;
+    color: var(--autumn-amber);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: rgba(245,236,216,0.55);
+    text-transform: uppercase;
+  }
+
+  /* ─── BUNDLE ─── */
+  .bundle-section {
+    background: linear-gradient(135deg, #100806 0%, #1e0f08 50%, #0d0604 100%);
+    padding: 7rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bundle-section::before {
+    content: '霜降';
+    position: absolute;
+    font-size: 20rem;
+    color: rgba(139, 58, 26, 0.06);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    font-style: italic;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .bundle-box {
+    position: relative;
+    max-width: 620px;
+    margin: 0 auto;
+    border: 1px solid rgba(200, 134, 10, 0.35);
+    padding: 3.5rem;
+    background: rgba(44, 24, 16, 0.5);
+    backdrop-filter: blur(8px);
+  }
+
+  .bundle-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--autumn-rust);
+    color: var(--autumn-cream);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    padding: 0.35rem 1.2rem;
+    white-space: nowrap;
+  }
+
+  .bundle-title {
+    font-size: 1.6rem;
+    font-weight: normal;
+    color: var(--autumn-cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .bundle-subtitle {
+    font-size: 0.85rem;
+    color: rgba(245,236,216,0.55);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+  }
+
+  .bundle-items {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .bundle-item {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(200, 134, 10, 0.3);
+    font-size: 0.8rem;
+    color: rgba(245, 236, 216, 0.7);
+    letter-spacing: 0.06em;
+  }
+
+  .bundle-pricing {
+    margin-bottom: 2rem;
+  }
+
+  .bundle-original {
+    font-size: 0.9rem;
+    color: rgba(245,236,216,0.4);
+    text-decoration: line-through;
+    margin-bottom: 0.3rem;
+  }
+
+  .bundle-price {
+    font-size: 2.4rem;
+    color: var(--autumn-gold);
+    line-height: 1;
+  }
+
+  .bundle-save {
+    font-size: 0.78rem;
+    color: var(--autumn-amber);
+    letter-spacing: 0.1em;
+    margin-top: 0.4rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(200, 134, 10, 0.2);
+    padding: 3.5rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-size: 1.2rem;
+    color: var(--autumn-amber);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links a {
+    color: rgba(245,236,216,0.5);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    transition: color 0.25s;
+  }
+
+  .footer-links a:hover { color: var(--autumn-amber); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(245,236,216,0.3);
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">SilkTeaStudio · 丝茶工坊</a>
+  <div class="nav-seasons">
+    <a class="season-tab" href="SilkTeaStudio_夏季系列.html">春夏</a>
+    <a class="season-tab active" href="#">秋 Autumn</a>
+    <a class="season-tab" href="SilkTeaStudio_冬季系列.html">冬 Winter</a>
+    <a class="season-tab" href="SilkTeaStudio_敦煌系列.html">敦煌</a>
+  </div>
+</nav>
+
+<!-- COUNTDOWN -->
+<div class="countdown-strip" id="countdownStrip">
+  <span>正在计算节气倒计时…</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="leaves-container" id="leavesContainer"></div>
+  <p class="hero-eyebrow">二十四节气 · 秋季系列</p>
+  <h1 class="hero-title">
+    <span class="zh">金秋六节</span>
+    <span class="en">Six Seasons of Autumn</span>
+  </h1>
+  <p class="hero-subtitle">
+    天地转凉，万物归藏。<br>
+    从立秋的第一丝凉意，到霜降的银白晨霜，<br>
+    六幅水墨，凝固秋日最深沉的诗意。
+  </p>
+  <div class="hero-cta">
+    <a class="btn-primary" href="#collection">探索秋藏 · Explore Collection</a>
+    <a class="btn-outline" href="#bundle">收藏套装 · Complete Set</a>
+  </div>
+  <div class="scroll-indicator">↓ scroll</div>
+</section>
+
+<!-- MOON QUOTE -->
+<div class="interlude">
+  <blockquote>
+    "自古逢秋悲寂寥，我言秋日胜春朝。晴空一鹤排云上，便引诗情到碧霄。"
+  </blockquote>
+  <cite>— 刘禹锡《秋词》· Liu Yuxi, "Ode to Autumn"</cite>
+</div>
+
+<!-- STATS -->
+<div class="stats-ribbon">
+  <div class="stat-item" data-delay="0">
+    <span class="stat-num">6</span>
+    <span class="stat-label">Autumn Solar Terms</span>
+  </div>
+  <div class="stat-item" data-delay="100">
+    <span class="stat-num">92</span>
+    <span class="stat-label">Days of Autumn</span>
+  </div>
+  <div class="stat-item" data-delay="200">
+    <span class="stat-num">300+</span>
+    <span class="stat-label">Years of Ink Tradition</span>
+  </div>
+  <div class="stat-item" data-delay="300">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Digital Files, No Fading</span>
+  </div>
+</div>
+
+<!-- CARDS -->
+<section class="cards-section" id="collection">
+  <div style="max-width:1100px; margin:0 auto 4rem;">
+    <p class="section-label">六节精选</p>
+    <h2 class="section-title">秋季二十四节气水墨系列</h2>
+    <p class="section-desc">每一节气对应一幅原创水墨画，捕捉最难以言说的季节转换瞬间。即时下载，永久收藏。</p>
+  </div>
+  <div class="cards-grid">
+
+    <!-- 立秋 -->
+    <div class="term-card"
+         style="--card-accent: rgba(45,100,60,0.12); --card-btn-color: #4a8a5a;">
+      <span class="card-emoji">🍃</span>
+      <div class="card-names">
+        <span class="card-zh">立秋</span>
+        <span class="card-en">Start of Autumn</span>
+      </div>
+      <p class="card-date">约 2026年8月7日</p>
+      <p class="card-story">
+        一叶知秋。梧桐叶落，天地间第一阵凉风穿过蝉声——秋，悄然站在了夏的身后。
+        水墨以淡墨写远山轮廓，近处一株梧桐，叶片微微卷翘，是整幅画中最轻的重量。
+      </p>
+      <p class="card-philosophy">"梧桐一叶落，天下尽知秋。" — 感知细微的能力，是古人最深的智慧。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 处暑 -->
+    <div class="term-card"
+         style="--card-accent: rgba(180, 120, 30, 0.12); --card-btn-color: #c8860a;">
+      <span class="card-emoji">☁️</span>
+      <div class="card-names">
+        <span class="card-zh">处暑</span>
+        <span class="card-en">End of Heat</span>
+      </div>
+      <p class="card-date">约 2026年8月23日</p>
+      <p class="card-story">
+        "出暑"——暑气入伏，收归地底。天空变得更高更蓝，云朵比夏日更加轻盈。
+        笔墨描绘一片田野，稻穗初垂，远处雁阵刚刚排成"人"字，是季节告别的手势。
+      </p>
+      <p class="card-philosophy">"天高云淡，望断南飞雁。" — 放手，也是一种收获。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 白露 -->
+    <div class="term-card"
+         style="--card-accent: rgba(200, 200, 220, 0.08); --card-btn-color: #a0a8c0;">
+      <span class="card-emoji">💧</span>
+      <div class="card-names">
+        <span class="card-zh">白露</span>
+        <span class="card-en">White Dew</span>
+      </div>
+      <p class="card-date">约 2026年9月8日</p>
+      <p class="card-story">
+        清晨，草尖上凝结出第一滴露水，在朝光中折射出整个天空。白露是秋天最温柔的脸。
+        细笔勾勒芦苇丛，每一根芦苇顶端点上淡墨圆点，如星如珠，是水墨里最小的诗。
+      </p>
+      <p class="card-philosophy">"蒹葭苍苍，白露为霜。" — 《诗经》里最早的秋意，穿越三千年。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 秋分 -->
+    <div class="term-card"
+         style="--card-accent: rgba(139, 58, 26, 0.15); --card-btn-color: #c0541a;">
+      <span class="card-emoji">🌕</span>
+      <div class="card-names">
+        <span class="card-zh">秋分</span>
+        <span class="card-en">Autumnal Equinox</span>
+      </div>
+      <p class="card-date">约 2026年9月23日</p>
+      <p class="card-story">
+        昼夜均分，阴阳平衡。秋分是整个秋季最端庄的节点，如一位屏息凝神的书法家
+        在落笔前的那一刻。满月之夜，圆月如玉盘悬于山巅，人间灯火与月光相映。
+      </p>
+      <p class="card-philosophy">"举头望明月，低头思故乡。" — 团圆与离散，共饮一轮月色。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 寒露 -->
+    <div class="term-card"
+         style="--card-accent: rgba(100, 60, 140, 0.1); --card-btn-color: #8060a8;">
+      <span class="card-emoji">🍁</span>
+      <div class="card-names">
+        <span class="card-zh">寒露</span>
+        <span class="card-en">Cold Dew</span>
+      </div>
+      <p class="card-date">约 2026年10月8日</p>
+      <p class="card-story">
+        露水开始带着寒意，山林已被枫红浸染。寒露是最艳丽的节气——生命在最后的绽放里
+        燃烧得如此热烈，红与金争相涌上枫叶，仿佛是大地在安静告别之前的最后一声呐喊。
+      </p>
+      <p class="card-philosophy">"停车坐爱枫林晚，霜叶红于二月花。" — 枯荣之际，最为壮丽。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 霜降 -->
+    <div class="term-card"
+         style="--card-accent: rgba(200, 134, 10, 0.12); --card-btn-color: #c8860a;">
+      <span class="card-emoji">❄️</span>
+      <div class="card-names">
+        <span class="card-zh">霜降</span>
+        <span class="card-en">Frost's Descent</span>
+      </div>
+      <p class="card-date">约 2026年10月23日</p>
+      <p class="card-story">
+        霜降，秋的终章。白霜降临，万物开始凛然地归入静默。水墨以最浓的墨写山石轮廓，
+        以最淡的笔触绘霜痕——繁华落尽，剩下的才是骨架，才是真正不朽的线条。
+      </p>
+      <p class="card-philosophy">"满地霜华浓似雪，人语西风，瘦马嘶残月。" — 极简之境，最近禅意。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MOON INTERLUDE -->
+<div class="moon-section">
+  <span class="moon-glyph">🌕</span>
+  <p class="moon-verse">
+    "今夜月明人尽望，<br>
+    不知秋思落谁家。"
+  </p>
+  <p class="moon-attr">— 王建《十五夜望月》· Tang Dynasty</p>
+</div>
+
+<!-- BUNDLE -->
+<section class="bundle-section" id="bundle">
+  <div class="bundle-box">
+    <div class="bundle-badge">AUTUMN COMPLETE COLLECTION</div>
+    <h2 class="bundle-title">金秋六节 · 完整收藏套装</h2>
+    <p class="bundle-subtitle">Six Prints · Instant Download · 300 DPI · Multiple Sizes</p>
+    <div class="bundle-items">
+      <span class="bundle-item">🍃 立秋</span>
+      <span class="bundle-item">☁️ 处暑</span>
+      <span class="bundle-item">💧 白露</span>
+      <span class="bundle-item">🌕 秋分</span>
+      <span class="bundle-item">🍁 寒露</span>
+      <span class="bundle-item">❄️ 霜降</span>
+    </div>
+    <div class="bundle-pricing">
+      <p class="bundle-original">单独购买 $149.94</p>
+      <p class="bundle-price">$99</p>
+      <p class="bundle-save">节省 $50.94 · Save 34%</p>
+    </div>
+    <a class="btn-primary" href="#" style="display:inline-block;">
+      收藏完整秋季 · Get Complete Set
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">SilkTeaStudio · 丝茶工坊</p>
+  <div class="footer-links">
+    <a href="SilkTeaStudio_高级版店铺页面_优化版.html">主页 Home</a>
+    <a href="SilkTeaStudio_夏季系列.html">夏季系列</a>
+    <a href="SilkTeaStudio_冬季系列.html">冬季系列</a>
+    <a href="SilkTeaStudio_敦煌系列.html">敦煌系列</a>
+    <a href="chinese_zodiac_1.html">生肖计算器</a>
+  </div>
+  <p class="footer-copy">© 2026 SilkTeaStudio · All artwork original · Digital prints for personal use</p>
+</footer>
+
+<script>
+// ─── FALLING LEAVES ───
+(function() {
+  const container = document.getElementById('leavesContainer');
+  const leafSymbols = ['🍂', '🍁', '🍃', '🌿'];
+  const COUNT = 18;
+  for (let i = 0; i < COUNT; i++) {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.textContent = leafSymbols[Math.floor(Math.random() * leafSymbols.length)];
+    leaf.style.cssText = `
+      left: ${Math.random() * 100}%;
+      animation-duration: ${8 + Math.random() * 10}s;
+      animation-delay: ${Math.random() * 12}s;
+      font-size: ${0.8 + Math.random() * 1.2}rem;
+      opacity: ${0.4 + Math.random() * 0.4};
+    `;
+    container.appendChild(leaf);
+  }
+})();
+
+// ─── COUNTDOWN ───
+(function() {
+  const SOLAR_TERMS_AUTUMN_2026 = [
+    { name: '立秋', en: 'Start of Autumn', date: new Date(2026, 7, 7)  },
+    { name: '处暑', en: 'End of Heat',     date: new Date(2026, 7, 23) },
+    { name: '白露', en: 'White Dew',       date: new Date(2026, 8, 8)  },
+    { name: '秋分', en: 'Autumnal Equinox',date: new Date(2026, 8, 23) },
+    { name: '寒露', en: 'Cold Dew',        date: new Date(2026, 9, 8)  },
+    { name: '霜降', en: "Frost's Descent", date: new Date(2026, 9, 23) },
+  ];
+
+  const strip = document.getElementById('countdownStrip');
+
+  function update() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    for (const term of SOLAR_TERMS_AUTUMN_2026) {
+      const diff = Math.ceil((term.date - today) / 86400000);
+      if (diff > 0) {
+        strip.innerHTML = `<span class="accent">${term.name} · ${term.en}</span>&nbsp;&nbsp;arrives in&nbsp;&nbsp;<span class="accent">${diff} days</span>&nbsp;&nbsp;·&nbsp;&nbsp;秋季系列 限时优惠进行中`;
+        return;
+      }
+    }
+    strip.innerHTML = `<span class="accent">霜降</span> 已过 · 冬季系列即将上架 — <a href="SilkTeaStudio_冬季系列.html" style="color:var(--autumn-gold);text-decoration:none;">立即预览 →</a>`;
+  }
+
+  update();
+})();
+
+// ─── SCROLL REVEAL ───
+(function() {
+  const cards   = document.querySelectorAll('.term-card');
+  const stats   = document.querySelectorAll('.stat-item');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const delay = parseInt(el.dataset.delay || 0);
+      setTimeout(() => el.classList.add('revealed'), delay);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.1 });
+
+  [...cards, ...stats].forEach(el => io.observe(el));
+
+  // Stagger cards
+  cards.forEach((card, i) => {
+    card.style.transitionDelay = `${i * 80}ms`;
+    card.style.transition = `opacity 0.7s ease ${i * 80}ms, transform 0.7s ease ${i * 80}ms, border-color 0.35s ease`;
+  });
+})();
+</script>
+</body>
+</html>

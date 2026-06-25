@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilkTeaStudio - Master-Grade Eastern Aesthetics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1008;
+            --ink-light: #2d1f0e;
+            --ink-lighter: #4a3820;
+            --red: #8b1a1a;
+            --red-seal: #c0392b;
+            --gold: #b8860b;
+            --gold-light: #d4a843;
+            --gold-lighter: #e6c556;
+            --paper: #f5f0e8;
+            --paper-dark: #e8e0d0;
+            --paper-darker: #ddd2c0;
+            --mist: rgba(245,240,232,0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background: linear-gradient(135deg, var(--paper) 0%, var(--paper-dark) 100%);
+            color: var(--ink);
+            font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse 800px 600px at 15% 25%, rgba(184,134,11,0.03) 0%, transparent 50%),
+                radial-gradient(ellipse 600px 800px at 85% 75%, rgba(139,26,26,0.02) 0%, transparent 50%),
+                radial-gradient(ellipse 400px 400px at 50% 50%, rgba(210,180,140,0.01) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            padding: 50px 0 40px 0;
+            border-bottom: 2px solid rgba(26,16,8,0.12);
+            text-align: center;
+            position: sticky;
+            top: 0;
+            background: var(--mist);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .logo { display: inline-block; margin-bottom: 20px; }
+        
+        .seal {
+            display: inline-block;
+            width: 52px; height: 52px;
+            background: linear-gradient(135deg, var(--red-seal) 0%, var(--red) 100%);
+            color: white;
+            font-size: 20px;
+            line-height: 52px;
+            text-align: center;
+            border-radius: 2px;
+            font-family: 'Playfair Display', serif;
+            transform: rotate(-3deg);
+            box-shadow: 3px 3px 12px rgba(139,26,26,0.25);
+            transition: all 0.3s;
+        }
+
+        .seal:hover { transform: rotate(-1deg) scale(1.05); }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            margin: 15px 0 10px 0;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 1.05rem;
+            color: var(--ink-light);
+            opacity: 0.75;
+            font-style: italic;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            padding-bottom: 5px;
+            letter-spacing: 0.08em;
+            font-weight: 400;
+        }
+
+        nav a:hover {
+            color: var(--red);
+            border-bottom-color: var(--red);
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            margin-bottom: 80px;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            color: var(--ink);
+            letter-spacing: 0.02em;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--ink-light);
+            max-width: 750px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 45px;
+            background: linear-gradient(135deg, var(--red-seal) 0%, var(--red) 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.35s;
+            border: 2px solid var(--red-seal);
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 500;
+            box-shadow: 0 6px 20px rgba(139,26,26,0.2);
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: var(--red);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(139,26,26,0.3);
+        }
+
+        /* SECTION */
+        .section {
+            margin: 100px 0;
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 16px;
+            color: var(--ink);
+            letter-spacing: 0.02em;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+            margin: 20px auto 25px;
+        }
+
+        .section-header p {
+            font-size: 1rem;
+            color: var(--ink-light);
+            opacity: 0.8;
+            letter-spacing: 0.05em;
+            font-weight: 300;
+        }
+
+        /* SPRING COLLECTION GRID */
+        .spring-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .spring-card {
+            background: white;
+            border: 1px solid rgba(26,16,8,0.1);
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .spring-card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            transform: translateY(-8px);
+        }
+
+        .spring-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--paper-darker) 0%, var(--paper-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: all 0.3s;
+        }
+
+        .spring-card:hover .spring-image {
+            background: linear-gradient(135deg, var(--paper-dark) 0%, var(--paper) 100%);
+        }
+
+        .spring-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            padding: 24px 24px 12px;
+            color: var(--ink);
+            letter-spacing: 0.02em;
+        }
+
+        .spring-card p {
+            font-size: 0.95rem;
+            color: var(--ink-light);
+            padding: 0 24px 20px;
+            opacity: 0.85;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .spring-card .price {
+            padding: 0 24px 18px;
+            font-size: 0.95rem;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .spring-card .buy-btn {
+            display: block;
+            text-align: center;
+            padding: 14px 24px;
+            background: var(--ink);
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+
+        .spring-card .buy-btn:hover {
+            background: var(--red);
+        }
+
+        /* ZODIAC SECTION */
+        .zodiac-section {
+            background: linear-gradient(135deg, rgba(192,57,43,0.06) 0%, rgba(139,26,26,0.04) 100%);
+            padding: 70px 40px;
+            margin: 100px -40px;
+            border-top: 2px solid rgba(26,16,8,0.1);
+            border-bottom: 2px solid rgba(26,16,8,0.1);
+            text-align: center;
+        }
+
+        .zodiac-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 24px;
+            color: var(--ink);
+            letter-spacing: 0.02em;
+        }
+
+        .zodiac-section p {
+            font-size: 1rem;
+            color: var(--ink-light);
+            text-align: center;
+            line-height: 1.9;
+            max-width: 750px;
+            margin: 0 auto 35px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .zodiac-button {
+            display: inline-block;
+            padding: 16px 50px;
+            background: var(--red-seal);
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.35s;
+            text-align: center;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 500;
+            box-shadow: 0 6px 20px rgba(139,26,26,0.2);
+            cursor: pointer;
+            border: 2px solid var(--red-seal);
+        }
+
+        .zodiac-button:hover {
+            background: white;
+            color: var(--red-seal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(139,26,26,0.3);
+        }
+
+        /* ZODIAC PREVIEW */
+        .zodiac-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 45px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .zodiac-icon {
+            text-align: center;
+            font-size: 2.5rem;
+            padding: 20px;
+            background: rgba(255,255,255,0.6);
+            border: 1px solid rgba(26,16,8,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .zodiac-icon:hover {
+            background: white;
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+
+        .zodiac-icon span {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--ink-light);
+            margin-top: 8px;
+            letter-spacing: 0.05em;
+            font-weight: 400;
+        }
+
+        /* 12 ZODIAC STORIES */
+        .zodiac-stories { margin: 100px 0; }
+
+        .zodiac-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 35px;
+        }
+
+        .zodiac-card {
+            background: white;
+            border: 1px solid rgba(26,16,8,0.08);
+            padding: 35px;
+            transition: all 0.35s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .zodiac-card:hover {
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .zodiac-card .emoji {
+            font-size: 2.2rem;
+            margin-bottom: 18px;
+        }
+
+        .zodiac-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        .zodiac-card .chinese {
+            color: var(--red);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .zodiac-card .story-title {
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 14px;
+            letter-spacing: 0.08em;
+            font-weight: 400;
+        }
+
+        .zodiac-card .story-text {
+            font-size: 0.95rem;
+            color: var(--ink-light);
+            line-height: 1.8;
+            margin-bottom: 18px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .zodiac-card .learn-more {
+            display: inline-block;
+            color: var(--red);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .zodiac-card .learn-more:hover {
+            color: var(--gold);
+        }
+
+        /* FEATURES */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+            margin: 100px 0;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(245,240,232,0.3) 100%);
+            border: 1px solid rgba(26,16,8,0.06);
+            transition: all 0.3s;
+        }
+
+        .feature:hover { background: rgba(255,255,255,0.6); }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 18px;
+        }
+
+        .feature h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+            color: var(--ink);
+            letter-spacing: 0.02em;
+        }
+
+        .feature p {
+            font-size: 0.9rem;
+            color: var(--ink-light);
+            opacity: 0.8;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* ABOUT */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin: 120px 0;
+            padding: 80px 0;
+        }
+
+        .about h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            color: var(--ink);
+            letter-spacing: 0.02em;
+        }
+
+        .about p {
+            font-size: 0.95rem;
+            color: var(--ink-light);
+            line-height: 1.9;
+            margin-bottom: 18px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--paper-darker) 0%, var(--paper) 100%);
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 3px solid var(--gold-light);
+            transition: all 0.3s;
+        }
+
+        .about-image:hover { transform: scale(1.03); }
+
+        /* COMING SOON */
+        .coming-soon {
+            background: linear-gradient(135deg, var(--red-seal) 0%, var(--red) 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            margin: 100px -40px 0 -40px;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.1);
+        }
+
+        .coming-soon h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 24px;
+            letter-spacing: 0.02em;
+        }
+
+        .coming-soon p {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            max-width: 750px;
+            margin: 0 auto 35px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .coming-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .coming-item {
+            padding: 24px 18px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            transition: all 0.3s;
+        }
+
+        .coming-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+
+        .coming-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            letter-spacing: 0.02em;
+        }
+
+        .coming-item p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+            letter-spacing: 0.05em;
+            font-weight: 300;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 80px 40px;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 18px;
+            letter-spacing: 0.02em;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            opacity: 0.85;
+            font-weight: 300;
+        }
+
+        .social-links {
+            margin: 30px 0;
+        }
+
+        .social-links a {
+            color: var(--paper);
+            text-decoration: none;
+            margin: 0 18px;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+        }
+
+        .social-links a:hover {
+            color: var(--gold-light);
+        }
+
+        footer .divider {
+            background: rgba(245,240,232,0.25);
+            margin: 30px auto;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            letter-spacing: 0.05em;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            h1 { font-size: 2.2rem; }
+            .hero h2 { font-size: 1.8rem; }
+            .section-header h2 { font-size: 1.6rem; }
+            .about { grid-template-columns: 1fr; gap: 40px; }
+            nav { gap: 20px; }
+            .spring-grid { grid-template-columns: 1fr; }
+            .zodiac-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="seal">絲</div>
+            </div>
+            <h1>SilkTeaStudio</h1>
+            <p class="tagline">Master-Grade Eastern Aesthetics for Your Home</p>
+        </div>
+
+        <nav class="container">
+            <a href="#spring">Spring Collection</a>
+            <a href="#zodiac">12 Zodiac Animals</a>
+            <a href="#stories">Zodiac Stories</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero container">
+        <h2>Museum-Quality Chinese Art, Direct to Your Wall</h2>
+        <p>Each artwork is carefully crafted through advanced AI technology, inspired by ancient Chinese master painters. High-resolution, museum-grade prints suitable for A1 printing. Every piece carries the spirit of centuries-old artistic tradition.</p>
+        <a href="#spring" class="cta-button">Explore Collections</a>
+    </section>
+
+    <!-- SPRING COLLECTION -->
+    <section id="spring" class="section container">
+        <div class="section-header">
+            <h2>Spring Collection (立春至谷雨)</h2>
+            <div class="divider"></div>
+            <p>Six solar terms, six master-grade artworks celebrating the awakening of spring</p>
+        </div>
+
+        <div class="spring-grid">
+            <div class="spring-card">
+                <div class="spring-image">🌸</div>
+                <h3>Lichun · 立春</h3>
+                <p>Beginning of Spring — Plum blossoms emerge from winter's absolute darkness, not painted but summoned into existence.</p>
+                <div class="price">$24.99</div>
+                <a href="#" class="buy-btn">View & Buy</a>
+            </div>
+
+            <div class="spring-card">
+                <div class="spring-image">🌧️</div>
+                <h3>Yushui · 雨水</h3>
+                <p>Rain Water — Heaven gives its blessing; earth receives with gratitude. The ancient covenant renewed.</p>
+                <div class="price">$24.99</div>
+                <a href="#" class="buy-btn">View & Buy</a>
+            </div>
+
+            <div class="spring-card">
+                <div class="spring-image">⚡</div>
+                <h3>Jingzhe · 惊蛰</h3>
+                <p>Awakening of Insects — Thunder cracks the sky. The celestial dragon wakes. Transformation begins.</p>
+                <div class="price">$24.99</div>
+                <a href="#" class="buy-btn">View & Buy</a>
+            </div>
+
+            <div class="spring-card">
+                <div class="spring-image">🕊️</div>
+                <h3>Chunfen · 春分</h3>
+                <p>Spring Equinox — Perfect balance between day and night. Swallows return. The year's fulcrum.</p>
+                <div class="price">$24.99</div>
+                <a href="#" class="buy-btn">View & Buy</a>
+            </div>
+
+            <div class="spring-card">
+                <div class="spring-image">🪦</div>
+                <h3>Qingming · 清明</h3>
+                <p>Clear and Bright — A day of remembrance. We honor ancestors while celebrating the living spring.</p>
+                <div class="price">$24.99</div>
+                <a href="#" class="buy-btn">View & Buy</a>
+            </div>
+
+            <div class="spring-card">
+                <div class="spring-image">🌹</div>
+                <h3>Guyu · 谷雨</h3>
+                <p>Grain Rain — Peony at absolute peak. Beauty without apology. The universe at its most generous.</p>
+                <div class="price">$24.99</div>
+                <a href="#" class="buy-btn">View & Buy</a>
+            </div>
+        </div>
+
+        <p style="text-align: center; font-size: 0.95rem; color: var(--ink-light); margin-top: 50px; letter-spacing: 0.05em;">
+            Each artwork: High-resolution 8000px+, 300DPI · Suitable for A1 printing · Digital download
+        </p>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features container">
+        <div class="feature">
+            <div class="feature-icon">🎨</div>
+            <h3>Master-Grade Quality</h3>
+            <p>Inspired by Song Dynasty court painters and Ming literati masters. AI-enhanced, human-curated perfection.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📖</div>
+            <h3>Cultural Depth</h3>
+            <p>Each artwork carries stories of philosophy, tradition, and the wisdom of ancient China within.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🖨️</div>
+            <h3>High-Resolution</h3>
+            <p>8000px+, 300DPI. Print at A1 size and see every brushstroke detail with stunning clarity.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🎁</div>
+            <h3>Perfect Gifts</h3>
+            <p>For collectors, philosophy enthusiasts, or anyone seeking beauty that grows richer with time.</p>
+        </div>
+    </section>
+
+    <!-- ZODIAC INTRO -->
+    <section class="zodiac-section">
+        <div class="container">
+            <h2>✦ Discover Your Chinese Zodiac ✦</h2>
+            <p>Each of the 12 zodiac animals carries centuries of wisdom about personality, destiny, and the human spirit. Not labels, but reflections of cultural truths understood across millennia. Find your animal. Understand your story.</p>
+            <a href="chinese_zodiac_1.html" class="zodiac-button">Take the Zodiac Quiz</a>
+
+            <div class="zodiac-preview">
+                <div class="zodiac-icon">🐭<span>Rat</span></div>
+                <div class="zodiac-icon">🐂<span>Ox</span></div>
+                <div class="zodiac-icon">🐯<span>Tiger</span></div>
+                <div class="zodiac-icon">🐰<span>Rabbit</span></div>
+                <div class="zodiac-icon">🐉<span>Dragon</span></div>
+                <div class="zodiac-icon">🐍<span>Snake</span></div>
+                <div class="zodiac-icon">🐴<span>Horse</span></div>
+                <div class="zodiac-icon">🐑<span>Goat</span></div>
+                <div class="zodiac-icon">🐵<span>Monkey</span></div>
+                <div class="zodiac-icon">🐓<span>Rooster</span></div>
+                <div class="zodiac-icon">🐶<span>Dog</span></div>
+                <div class="zodiac-icon">🐷<span>Pig</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZODIAC STORIES -->
+    <section id="stories" class="zodiac-stories section container">
+        <div class="section-header">
+            <h2>The Twelve Zodiac Animals</h2>
+            <div class="divider"></div>
+            <p>Each animal holds a story, a philosophy, a truth about human nature and destiny</p>
+        </div>
+
+        <div class="zodiac-grid">
+            <div class="zodiac-card">
+                <div class="emoji">🐭</div>
+                <h3>Rat <span class="chinese">鼠</span></h3>
+                <p class="story-title">The First Chosen · 智慧的另一种形式</p>
+                <p class="story-text">Chosen first through acute perception and wisdom. The rat defeated all others not through strength but through intelligence. It represents seeing what others cannot see, thriving where others would perish. Your clarity is your greatest gift.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐂</div>
+                <h3>Ox <span class="chinese">牛</span></h3>
+                <p class="story-title">The Foundation Builder · 沉默的力量</p>
+                <p class="story-text">Civilization rests upon those too patient to demand monuments. The ox understands that true strength lies in keeping promises and steady commitment. Not celebrated, but essential. Your reliability is your power.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐯</div>
+                <h3>Tiger <span class="chinese">虎</span></h3>
+                <p class="story-title">The Sovereign · 王者的孤独</p>
+                <p class="story-text">The only zodiac creature that stands completely alone. The tiger does not cooperate, does not compromise. It knows itself absolutely and requires no external validation. Your independence is your kingship.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐰</div>
+                <h3>Rabbit <span class="chinese">兔</span></h3>
+                <p class="story-title">The Sensitive · 温柔的智慧</p>
+                <p class="story-text">Sensitivity is not weakness but a form of mastery. The rabbit perceives what others miss, moves with grace even in fear. Your gentleness is your strength.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐉</div>
+                <h3>Dragon <span class="chinese">龙</span></h3>
+                <p class="story-title">The Transcendent · 超越的宿命</p>
+                <p class="story-text">The only imagined zodiac animal. Dragons exist in the space between possible and impossible. You are marked by destiny to transcend ordinary boundaries. Your power lies in your refusal to be limited.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐍</div>
+                <h3>Snake <span class="chinese">蛇</span></h3>
+                <p class="story-title">The Transformer · 深思与蜕变</p>
+                <p class="story-text">The path to wisdom is the willingness to shed who you were. The snake embodies perpetual renewal. Your transformations are your greatest gift.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐴</div>
+                <h3>Horse <span class="chinese">马</span></h3>
+                <p class="story-title">The Freedom Seeker · 自由与热情</p>
+                <p class="story-text">The world tries to make you settle. The horse refuses. Life is not meant to be lived safely but passionately. Your aliveness is your greatest blessing.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐑</div>
+                <h3>Goat <span class="chinese">羊</span></h3>
+                <p class="story-title">The Artist · 创意与和谐</p>
+                <p class="story-text">The goat brings beauty wherever it goes, not through effort but through presence. Your gentleness creates lasting beauty. Your existence itself is a blessing.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐵</div>
+                <h3>Monkey <span class="chinese">猴</span></h3>
+                <p class="story-title">The Innovator · 灵活与智慧</p>
+                <p class="story-text">Intelligence that is not rigid but fluid. Wisdom expressed as creative flexibility. Your boundless capacity to reimagine solutions is your power.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐓</div>
+                <h3>Rooster <span class="chinese">鸡</span></h3>
+                <p class="story-title">The Truth Teller · 真实与警觉</p>
+                <p class="story-text">The courage to speak truth clearly. The rooster announces what must be announced. Your clarity is your service to the world.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐶</div>
+                <h3>Dog <span class="chinese">狗</span></h3>
+                <p class="story-title">The Loyal · 忠诚与守护</p>
+                <p class="story-text">Unconditional loyalty and devoted protection. The highest form of strength is standing beside another without calculation. Your devotion is your greatest gift.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+
+            <div class="zodiac-card">
+                <div class="emoji">🐷</div>
+                <h3>Pig <span class="chinese">猪</span></h3>
+                <p class="story-title">The Generous · 善良与包容</p>
+                <p class="story-text">True completeness comes from receiving and accepting all that life offers. The pig completes the cycle with the wisdom of inclusion. Your compassion is your completion.</p>
+                <a href="#" class="learn-more">See Artwork →</a>
+            </div>
+        </div>
+
+        <p style="text-align: center; font-size: 0.95rem; color: var(--ink-light); margin-top: 60px; letter-spacing: 0.05em;">
+            Coming Soon: Complete Zodiac Animal Series · Each $18-28 · Full 12-Set Bundle $85-120
+        </p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about container">
+        <div class="about-text">
+            <h2>About SilkTeaStudio</h2>
+            <p>SilkTeaStudio was born from a simple belief: the world deserves access to master-grade Eastern aesthetics.</p>
+            <p>Every artwork is generated using cutting-edge AI trained on classical Chinese painting techniques, then carefully curated by someone who understands the culture, philosophy, and visual language of Chinese art.</p>
+            <p>We don't sell mass-produced decorations. We sell pieces worthy of your wall. Artworks that reward repeated viewing. Images that years later, you still discover new details within.</p>
+            <p style="margin-top: 25px; font-style: italic; color: var(--gold); letter-spacing: 0.05em;">Each image is a bridge between ancient wisdom and contemporary technology.</p>
+        </div>
+        <div class="about-image">絲</div>
+    </section>
+
+    <!-- ALL COLLECTIONS -->
+    <section class="coming-soon">
+        <div class="container">
+            <h2>探索完整收藏 · All Collections</h2>
+            <p>二十四节气四季全系列已完整上架，另有敦煌壁画系列与生肖计算器——点击即可进入每个系列的专属世界。</p>
+            <div class="coming-grid">
+                <a class="coming-item" href="SilkTeaStudio_夏季系列.html" style="text-decoration:none;color:inherit;display:block;">
+                    <h3>🌿</h3>
+                    <p>春夏系列</p>
+                    <p style="font-size: 0.75rem; opacity: 0.8;">Spring · Summer · 已上架 ✦</p>
+                </a>
+                <a class="coming-item" href="SilkTeaStudio_秋季系列.html" style="text-decoration:none;color:inherit;display:block;">
+                    <h3>🍂</h3>
+                    <p>秋季系列</p>
+                    <p style="font-size: 0.75rem; opacity: 0.8;">Autumn Collection · 已上架 ✦</p>
+                </a>
+                <a class="coming-item" href="SilkTeaStudio_冬季系列.html" style="text-decoration:none;color:inherit;display:block;">
+                    <h3>❄️</h3>
+                    <p>冬季系列</p>
+                    <p style="font-size: 0.75rem; opacity: 0.8;">Winter Collection · 已上架 ✦</p>
+                </a>
+                <a class="coming-item" href="SilkTeaStudio_敦煌系列.html" style="text-decoration:none;color:inherit;display:block;">
+                    <h3>✨</h3>
+                    <p>敦煌系列</p>
+                    <p style="font-size: 0.75rem; opacity: 0.8;">Dunhuang Cave Murals · 已上架 ✦</p>
+                </a>
+                <a class="coming-item" href="chinese_zodiac_1.html" style="text-decoration:none;color:inherit;display:block;">
+                    <h3>🐉</h3>
+                    <p>生肖计算器</p>
+                    <p style="font-size: 0.75rem; opacity: 0.8;">Find Your Zodiac Sign · 免费体验 ✦</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <h3>SilkTeaStudio</h3>
+            <p>Master-Grade Eastern Aesthetics for the Global Home</p>
+            
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Pinterest</a>
+                <a href="#">Email: hello@silkteastudio.com</a>
+            </div>
+
+            <div class="divider"></div>
+
+            <p>Every artwork is a digital download (PNG, high-resolution 8000px+ 300DPI). Print it yourself on premium paper, canvas, or museum-quality materials.</p>
+            <p style="font-size: 0.85rem;">Located in: Hong Kong 🇭🇰 | Serving: Global 🌍 | Shop on: Etsy</p>
+
+            <div class="divider"></div>
+
+            <p class="copyright">© 2026 SilkTeaStudio. All rights reserved. Eastern aesthetics, globally shared. · Built with mastery and intention.</p>
+        </div>
+    </footer>
+</body>
+</html>

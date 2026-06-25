@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Chinese Zodiac · SilkTeaStudio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1008;
+            --ink-light: #2d1f0e;
+            --ink-lighter: #4a3820;
+            --red: #8b1a1a;
+            --red-seal: #c0392b;
+            --gold: #b8860b;
+            --gold-light: #d4a843;
+            --paper: #f5f0e8;
+            --paper-dark: #e8e0d0;
+            --paper-darker: #ddd2c0;
+            --mist: rgba(245,240,232,0.92);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'EB Garamond', Georgia, serif;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* Subtle paper texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 900px 700px at 20% 30%, rgba(184,134,11,0.03) 0%, transparent 55%),
+                radial-gradient(ellipse 600px 900px at 80% 70%, rgba(139,26,26,0.02) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            padding: 36px 0 28px;
+            border-bottom: 1px solid rgba(26,16,8,0.1);
+            text-align: center;
+            background: var(--mist);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.03);
+        }
+
+        .back-link {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: var(--ink-lighter);
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            margin-bottom: 14px;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--red); }
+        .back-link::before { content: '← '; }
+
+        .seal {
+            display: inline-block;
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--red-seal), var(--red));
+            color: white;
+            font-size: 18px;
+            line-height: 44px;
+            text-align: center;
+            border-radius: 2px;
+            font-family: 'Playfair Display', serif;
+            transform: rotate(-3deg);
+            box-shadow: 2px 3px 10px rgba(139,26,26,0.22);
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+        }
+
+        header p {
+            font-size: 0.9rem;
+            color: var(--ink-lighter);
+            font-style: italic;
+            margin-top: 4px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            color: var(--ink);
+        }
+
+        .hero h2 em {
+            font-style: italic;
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--ink-lighter);
+            max-width: 580px;
+            margin: 0 auto 50px;
+            line-height: 1.9;
+            font-style: italic;
+        }
+
+        /* ===== INPUT SECTION ===== */
+        .input-section {
+            max-width: 520px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-lighter);
+            margin-bottom: 20px;
+        }
+
+        .date-inputs {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .date-inputs select,
+        .date-inputs input {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: 1.1rem;
+            color: var(--ink);
+            background: white;
+            border: 1.5px solid var(--paper-darker);
+            padding: 12px 18px;
+            outline: none;
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            border-radius: 1px;
+        }
+
+        .date-inputs select:focus,
+        .date-inputs input:focus {
+            border-color: var(--gold);
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '▾';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            pointer-events: none;
+            font-size: 0.9rem;
+        }
+
+        .select-wrapper select {
+            padding-right: 36px;
+        }
+
+        input[type="number"] {
+            width: 120px;
+            text-align: center;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+
+        .reveal-btn {
+            display: inline-block;
+            padding: 16px 52px;
+            background: linear-gradient(135deg, var(--red-seal), var(--red));
+            color: white;
+            border: none;
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: 1rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.35s;
+            box-shadow: 0 6px 22px rgba(139,26,26,0.2);
+        }
+
+        .reveal-btn:hover {
+            background: var(--ink);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(26,16,8,0.2);
+        }
+
+        .reveal-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===== INK DROP ANIMATION ===== */
+        #ink-drop-stage {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            height: 120px;
+            margin: 30px 0;
+        }
+
+        #ink-drop-stage.active {
+            display: flex;
+        }
+
+        .ink-drop {
+            width: 12px;
+            height: 12px;
+            background: var(--ink);
+            border-radius: 50%;
+            animation: inkExpand 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes inkExpand {
+            0%   { transform: scale(0); opacity: 1; }
+            60%  { transform: scale(8); opacity: 0.6; }
+            100% { transform: scale(20); opacity: 0; }
+        }
+
+        /* ===== ERROR ===== */
+        .error-msg {
+            color: var(--red);
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-top: 12px;
+            min-height: 24px;
+        }
+
+        /* ===== RESULT SECTION ===== */
+        #result-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            margin-top: 20px;
+        }
+
+        #result-section.visible {
+            display: block;
+        }
+
+        #result-section.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ZODIAC REVEAL CARD ===== */
+        .zodiac-reveal {
+            text-align: center;
+            padding: 80px 40px 60px;
+            background: white;
+            border: 1px solid rgba(26,16,8,0.08);
+            box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .zodiac-reveal::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .zodiac-year-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ink-lighter);
+            margin-bottom: 24px;
+        }
+
+        .zodiac-character {
+            font-size: 6rem;
+            line-height: 1;
+            margin-bottom: 16px;
+            display: block;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.6s ease 0.3s, transform 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.3s;
+        }
+
+        .zodiac-character.appear {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .zodiac-emoji-large {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .zodiac-name-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            color: var(--ink);
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .zodiac-name-zh {
+            font-size: 1.6rem;
+            color: var(--red);
+            letter-spacing: 0.2em;
+            margin-bottom: 6px;
+        }
+
+        .zodiac-pinyin {
+            font-size: 0.9rem;
+            color: var(--ink-lighter);
+            letter-spacing: 0.1em;
+            font-style: italic;
+            margin-bottom: 32px;
+        }
+
+        .divider-gold {
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 32px;
+        }
+
+        .zodiac-philosophy {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--gold);
+            letter-spacing: 0.04em;
+            margin-bottom: 32px;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.6;
+        }
+
+        .zodiac-story {
+            font-size: 1.05rem;
+            color: var(--ink-light);
+            max-width: 680px;
+            margin: 0 auto 40px;
+            line-height: 1.95;
+            text-align: left;
+        }
+
+        .zodiac-story p { margin-bottom: 16px; }
+        .zodiac-story p:last-child { margin-bottom: 0; }
+
+        /* ===== TRAITS ===== */
+        .traits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            max-width: 700px;
+            margin: 0 auto 48px;
+        }
+
+        .trait {
+            padding: 20px 14px 18px;
+            background: var(--paper);
+            border: 1px solid var(--paper-darker);
+            border-bottom: 3px solid transparent;
+            text-align: center;
+            transition: transform 0.3s ease, border-bottom-color 0.3s ease,
+                        box-shadow 0.3s ease, background 0.3s ease;
+            cursor: default;
+        }
+
+        .trait:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--gold);
+            background: white;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+        }
+
+        .trait:hover .trait-value {
+            color: var(--gold);
+        }
+
+        .trait-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink-lighter);
+            margin-bottom: 8px;
+        }
+
+        .trait-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--ink);
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        /* ===== FAMOUS PEOPLE ===== */
+        .famous-section {
+            margin-bottom: 44px;
+        }
+
+        .famous-title {
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-lighter);
+            margin-bottom: 14px;
+        }
+
+        .famous-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .famous-tag {
+            padding: 6px 16px;
+            border: 1px solid var(--paper-darker);
+            font-size: 0.88rem;
+            color: var(--ink-light);
+            background: var(--paper);
+            transition: all 0.25s ease;
+            cursor: default;
+        }
+
+        .famous-tag:hover {
+            background: white;
+            border-color: var(--ink-lighter);
+            color: var(--ink);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            padding-top: 20px;
+            border-top: 1px solid var(--paper-darker);
+        }
+
+        .cta-text {
+            font-size: 1rem;
+            color: var(--ink-lighter);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .cta-btn-primary {
+            display: inline-block;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, var(--red-seal), var(--red));
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.35s;
+            box-shadow: 0 6px 20px rgba(139,26,26,0.2);
+            margin-right: 14px;
+            margin-bottom: 12px;
+        }
+
+        .cta-btn-primary:hover {
+            background: var(--ink);
+            transform: translateY(-2px);
+        }
+
+        .cta-btn-secondary {
+            display: inline-block;
+            padding: 16px 40px;
+            background: transparent;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            border: 1.5px solid var(--paper-darker);
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+
+        .cta-btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ===== COMPATIBILITY ===== */
+        .compatibility-section {
+            margin-top: 60px;
+            padding: 50px 40px;
+            background: var(--paper);
+            border: 1px solid rgba(26,16,8,0.07);
+        }
+
+        .compat-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+
+        .compat-sub {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--ink-lighter);
+            font-style: italic;
+            margin-bottom: 36px;
+        }
+
+        .compat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .compat-group h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .compat-group h4 span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 3px 10px;
+            border-radius: 1px;
+        }
+
+        .tag-harmony { background: rgba(184,134,11,0.12); color: var(--gold); }
+        .tag-conflict { background: rgba(139,26,26,0.08); color: var(--red); }
+
+        .compat-animals {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .compat-animal {
+            padding: 6px 14px;
+            background: white;
+            border: 1px solid var(--paper-darker);
+            font-size: 0.88rem;
+            color: var(--ink-light);
+        }
+
+        /* ===== ALL ZODIAC BROWSE ===== */
+        .browse-section {
+            margin-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .browse-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--ink);
+        }
+
+        .browse-sub {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--ink-lighter);
+            font-style: italic;
+            margin-bottom: 44px;
+        }
+
+        .browse-divider {
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 40px;
+        }
+
+        .all-zodiac-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .zodiac-thumb {
+            padding: 22px 14px;
+            background: white;
+            border: 1px solid rgba(26,16,8,0.07);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .zodiac-thumb:hover {
+            border-color: var(--gold);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+            transform: translateY(-4px);
+        }
+
+        .zodiac-thumb.active-thumb {
+            border-color: var(--red-seal);
+            box-shadow: 0 4px 16px rgba(192,57,43,0.15);
+        }
+
+        .thumb-emoji { font-size: 2rem; display: block; margin-bottom: 8px; }
+        .thumb-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--ink);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .thumb-zh {
+            font-size: 0.85rem;
+            color: var(--red);
+            letter-spacing: 0.1em;
+        }
+        .thumb-years {
+            font-size: 0.7rem;
+            color: var(--ink-lighter);
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 50px 40px;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 14px;
+            letter-spacing: 0.04em;
+        }
+
+        footer p {
+            font-size: 0.88rem;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        footer .foot-divider {
+            width: 40px;
+            height: 1px;
+            background: rgba(245,240,232,0.2);
+            margin: 24px auto;
+        }
+
+        .copyright {
+            font-size: 0.78rem;
+            opacity: 0.55;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 680px) {
+            .container { padding: 0 20px; }
+            .hero h2 { font-size: 2rem; }
+            .zodiac-name-en { font-size: 2.5rem; }
+            .zodiac-character { font-size: 4.5rem; }
+            .zodiac-reveal { padding: 50px 24px 44px; }
+            .compat-grid { grid-template-columns: 1fr; }
+            .all-zodiac-grid { grid-template-columns: repeat(3, 1fr); }
+            .date-inputs { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <a href="SilkTeaStudio_高级版店铺页面_优化版.html" class="back-link">SilkTeaStudio</a>
+        <div><div class="seal">絲</div></div>
+        <h1>Discover Your Chinese Zodiac</h1>
+        <p>千年智慧 · A thousand years of wisdom, waiting for your birth year</p>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero container">
+    <h2>Which animal <em>chose</em> you?</h2>
+    <p class="hero-sub">
+        In the ancient race called by the Jade Emperor, twelve animals
+        crossed a great river — and their order became the cycle of time.
+        Enter your birth date to find your guardian.
+    </p>
+
+    <!-- INPUT -->
+    <div class="input-section">
+        <label class="input-label">Your Date of Birth</label>
+        <div class="date-inputs">
+            <div class="select-wrapper">
+                <select id="birth-month" aria-label="Birth month">
+                    <option value="">Month</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+            </div>
+            <div class="select-wrapper">
+                <select id="birth-day" aria-label="Birth day">
+                    <option value="">Day</option>
+                </select>
+            </div>
+            <input type="number" id="birth-year" placeholder="Year" min="1924" max="2030" aria-label="Birth year" />
+        </div>
+        <button class="reveal-btn" onclick="revealZodiac()">Reveal My Zodiac</button>
+        <p class="error-msg" id="error-msg"></p>
+    </div>
+
+    <!-- INK DROP ANIMATION -->
+    <div id="ink-drop-stage">
+        <div class="ink-drop"></div>
+    </div>
+</section>
+
+<!-- RESULT SECTION -->
+<section id="result-section" class="container">
+    <div class="zodiac-reveal" id="zodiac-card">
+        <p class="zodiac-year-label" id="result-year-label"></p>
+        <span class="zodiac-character" id="zodiac-char"></span>
+        <span class="zodiac-emoji-large" id="zodiac-emoji"></span>
+        <h2 class="zodiac-name-en" id="zodiac-name-en"></h2>
+        <p class="zodiac-name-zh" id="zodiac-name-zh"></p>
+        <p class="zodiac-pinyin" id="zodiac-pinyin"></p>
+        <div class="divider-gold"></div>
+        <p class="zodiac-philosophy" id="zodiac-philosophy"></p>
+        <div class="zodiac-story" id="zodiac-story"></div>
+
+        <div class="traits-grid" id="traits-grid"></div>
+
+        <div class="famous-section" id="famous-section">
+            <p class="famous-title">Notable souls born in this year</p>
+            <div class="famous-list" id="famous-list"></div>
+        </div>
+
+        <div class="cta-section">
+            <p class="cta-text" id="cta-text"></p>
+            <a href="#" class="cta-btn-primary" id="cta-artwork">See Your Artwork →</a>
+            <button class="cta-btn-secondary" onclick="tryAgain()">Try Another Year</button>
+        </div>
+    </div>
+
+    <!-- COMPATIBILITY -->
+    <div class="compatibility-section" id="compat-section">
+        <h3 class="compat-title">Harmony & Tension</h3>
+        <p class="compat-sub">The ancient art of zodiac compatibility</p>
+        <div class="compat-grid">
+            <div class="compat-group">
+                <h4><span class="tag-harmony">✦ Best Match</span></h4>
+                <div class="compat-animals" id="compat-best"></div>
+            </div>
+            <div class="compat-group">
+                <h4><span class="tag-conflict">↯ Challenging</span></h4>
+                <div class="compat-animals" id="compat-clash"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BROWSE ALL -->
+<section class="browse-section container">
+    <h2 class="browse-title">The Twelve Guardians</h2>
+    <p class="browse-sub">Each one a philosophy. Each one a truth about human nature.</p>
+    <div class="browse-divider"></div>
+    <div class="all-zodiac-grid" id="all-zodiac-grid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <h3>SilkTeaStudio</h3>
+        <p>Master-Grade Eastern Aesthetics · <a href="SilkTeaStudio_高级版店铺页面_优化版.html">Back to Shop</a></p>
+        <div class="foot-divider"></div>
+        <p>Every zodiac artwork is a high-resolution digital download (8000px · 300DPI · PNG)<br>
+        Print it. Frame it. Let it find the wall it was made for.</p>
+        <div class="foot-divider"></div>
+        <p class="copyright">© 2026 SilkTeaStudio · Hong Kong · Eastern aesthetics, globally shared.</p>
+    </div>
+</footer>
+
+<script>
+// ============================================================
+// LUNAR NEW YEAR DATES (month, day) for each year 1924–2030
+// Source: astronomical calculation of Chinese New Year
+// ============================================================
+const LUNAR_NEW_YEAR = {
+    1924:[2,5],  1925:[1,24], 1926:[2,13], 1927:[2,2],  1928:[1,23],
+    1929:[2,10], 1930:[1,30], 1931:[2,17], 1932:[2,6],  1933:[1,26],
+    1934:[2,14], 1935:[2,4],  1936:[1,24], 1937:[2,11], 1938:[1,31],
+    1939:[2,19], 1940:[2,8],  1941:[1,27], 1942:[2,15], 1943:[2,5],
+    1944:[1,25], 1945:[2,13], 1946:[2,2],  1947:[1,22], 1948:[2,10],
+    1949:[1,29], 1950:[2,17], 1951:[2,6],  1952:[1,27], 1953:[2,14],
+    1954:[2,3],  1955:[1,24], 1956:[2,12], 1957:[1,31], 1958:[2,18],
+    1959:[2,8],  1960:[1,28], 1961:[2,15], 1962:[2,5],  1963:[1,25],
+    1964:[2,13], 1965:[2,2],  1966:[1,21], 1967:[2,9],  1968:[1,30],
+    1969:[2,17], 1970:[2,6],  1971:[1,27], 1972:[2,15], 1973:[2,3],
+    1974:[1,23], 1975:[2,11], 1976:[1,31], 1977:[2,18], 1978:[2,7],
+    1979:[1,28], 1980:[2,16], 1981:[2,5],  1982:[1,25], 1983:[2,13],
+    1984:[2,2],  1985:[2,20], 1986:[2,9],  1987:[1,29], 1988:[2,17],
+    1989:[2,6],  1990:[1,27], 1991:[2,15], 1992:[2,4],  1993:[1,23],
+    1994:[2,10], 1995:[1,31], 1996:[2,19], 1997:[2,7],  1998:[1,28],
+    1999:[2,16], 2000:[2,5],  2001:[1,24], 2002:[2,12], 2003:[2,1],
+    2004:[1,22], 2005:[2,9],  2006:[1,29], 2007:[2,18], 2008:[2,7],
+    2009:[1,26], 2010:[2,14], 2011:[2,3],  2012:[1,23], 2013:[2,10],
+    2014:[1,31], 2015:[2,19], 2016:[2,8],  2017:[1,28], 2018:[2,16],
+    2019:[2,5],  2020:[1,25], 2021:[2,12], 2022:[2,1],  2023:[1,22],
+    2024:[2,10], 2025:[1,29], 2026:[2,17], 2027:[2,6],  2028:[1,26],
+    2029:[2,13], 2030:[2,3]
+};
+
+// Zodiac cycle: index 0 = Rat (start of cycle)
+const ZODIAC_CYCLE = ['rat','ox','tiger','rabbit','dragon','snake','horse','goat','monkey','rooster','dog','pig'];
+
+// Reference: 1924 is the year of the Rat (index 0)
+const REFERENCE_YEAR = 1924;
+
+// ============================================================
+// ZODIAC DATA
+// ============================================================
+const ZODIAC = {
+    rat: {
+        en: 'Rat', zh: '鼠', pinyin: 'Shǔ', emoji: '🐀',
+        char: '鼠',
+        philosophy: '"Intelligence is not the weapon. Perception is."',
+        story: [
+            `The Jade Emperor announced a great race. The first twelve animals to cross the river would claim a year in the eternal calendar. The rat, smallest of all, faced an impossible journey.`,
+            `On the back of the ox — who thought the rat was merely resting — it crossed the river. At the final moment, it leapt from the ox's head and landed first. Not through power, but through clarity of vision about what was truly possible.`,
+            `To be born in the Year of the Rat is to carry this gift: the ability to see the solution no one else noticed, to thrive precisely where others think survival is impossible. Your greatest victories will not look like victories to those watching. They will simply look like you, doing what comes naturally.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Resourcefulness' },
+            { label: 'Hidden Gift', value: 'Intuition' },
+            { label: 'Life Theme', value: 'Reinvention' },
+            { label: 'Element', value: 'Water' }
+        ],
+        famous: ['Mozart', 'Shakespeare', 'Prince Harry', 'Katy Perry', 'George Washington'],
+        best: ['Dragon', 'Monkey', 'Ox'],
+        clash: ['Horse', 'Goat', 'Rabbit'],
+        years: '1924, 1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020'
+    },
+    ox: {
+        en: 'Ox', zh: '牛', pinyin: 'Niú', emoji: '🐂',
+        char: '牛',
+        philosophy: '"Civilization rests on those too patient to demand monuments."',
+        story: [
+            `The ox was the kindest creature in the race — it carried the rat across the river and asked for nothing in return. It arrived second, not first, and history remembers this as a defeat. It was not.`,
+            `The ox teaches that strength is not a performance. The deepest power is the ability to keep a promise when no one is watching, to work long after glory has moved to a different room, to build things that last longer than you do.`,
+            `Those born in the Year of the Ox are the architects of the world others live in. Your reliability is not a limitation — it is the rarest, most beautiful form of courage.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Steadfastness' },
+            { label: 'Hidden Gift', value: 'Endurance' },
+            { label: 'Life Theme', value: 'Foundation' },
+            { label: 'Element', value: 'Earth' }
+        ],
+        famous: ['Barack Obama', 'Meryl Streep', 'Walt Disney', 'Vincent van Gogh', 'Charlie Chaplin'],
+        best: ['Rat', 'Snake', 'Rooster'],
+        clash: ['Goat', 'Horse', 'Dog'],
+        years: '1925, 1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021'
+    },
+    tiger: {
+        en: 'Tiger', zh: '虎', pinyin: 'Hǔ', emoji: '🐅',
+        char: '虎',
+        philosophy: '"The only zodiac soul that stands completely alone — and does not apologize."',
+        story: [
+            `The tiger could have arrived first. Its strength was unmatched; its stride, unbroken. But it swam against the current with full force and arrived third — and this, too, is the tiger's nature. It does not calculate. It commits.`,
+            `Of all twelve zodiac animals, the tiger is the only one that neither cooperates nor compromises. It knows itself absolutely. It requires no external validation. The jungle does not ask the tiger's permission to be beautiful.`,
+            `To be born in the Year of the Tiger is to carry a kind of kingship that has nothing to do with being obeyed. Your independence is not stubbornness. It is sovereignty — the right kind.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Courage' },
+            { label: 'Hidden Gift', value: 'Magnetism' },
+            { label: 'Life Theme', value: 'Sovereignty' },
+            { label: 'Element', value: 'Wood' }
+        ],
+        famous: ['Leonardo DiCaprio', 'Marilyn Monroe', 'Beethoven', 'Jodie Foster', 'Tom Cruise'],
+        best: ['Horse', 'Dog', 'Pig'],
+        clash: ['Monkey', 'Snake', 'Ox'],
+        years: '1926, 1938, 1950, 1962, 1974, 1986, 1998, 2010, 2022'
+    },
+    rabbit: {
+        en: 'Rabbit', zh: '兔', pinyin: 'Tù', emoji: '🐇',
+        char: '兔',
+        philosophy: '"Sensitivity is not weakness. It is mastery of a different frequency."',
+        story: [
+            `The rabbit crossed the river by leaping from stone to stone — then caught a log and rode it to shore. It arrived fourth. It was not luck; it was perception. The rabbit saw the log no one else noticed.`,
+            `Those who misread the rabbit mistake grace for fragility. In Chinese tradition, the rabbit is the animal of the moon, of diplomacy, of the kind of intelligence that resolves conflict before it ignites. It moves through the world without forcing the world to move.`,
+            `Born in the Year of the Rabbit, you perceive what others miss. Your gentleness is a compass, not a constraint. The things you protect — because you know how much they can shatter — are the things worth protecting.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Perception' },
+            { label: 'Hidden Gift', value: 'Grace' },
+            { label: 'Life Theme', value: 'Harmony' },
+            { label: 'Element', value: 'Wood' }
+        ],
+        famous: ['Einstein', 'Angelina Jolie', 'Brad Pitt', 'Kate Winslet', 'Francis Ford Coppola'],
+        best: ['Goat', 'Pig', 'Dog'],
+        clash: ['Rooster', 'Rat', 'Dragon'],
+        years: '1927, 1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023'
+    },
+    dragon: {
+        en: 'Dragon', zh: '龙', pinyin: 'Lóng', emoji: '🐉',
+        char: '龙',
+        philosophy: '"The only imagined creature in the zodiac — because imagination is its truest power."',
+        story: [
+            `The dragon arrived fifth — and it should have been first. It could fly. It was delayed because it stopped to bring rain to a drought-stricken village, then paused again to help a rabbit stranded on a log.`,
+            `In Chinese culture, the dragon is not the destroyer of Western mythology. It is the bringer of rain, the guardian of rivers, the creature of boundless power used in service of life. It is the only animal in the zodiac that does not exist — and that is precisely the point.`,
+            `To be born in the Year of the Dragon is to be marked: your power is real, and so is your responsibility to direct it toward something worth becoming. The dragon does not conquer. It transforms.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Vitality' },
+            { label: 'Hidden Gift', value: 'Vision' },
+            { label: 'Life Theme', value: 'Transformation' },
+            { label: 'Element', value: 'Earth' }
+        ],
+        famous: ['Bruce Lee', 'Keanu Reeves', 'Martin Luther King Jr.', 'Salvador Dalí', 'Adele'],
+        best: ['Rat', 'Monkey', 'Rooster'],
+        clash: ['Dog', 'Rabbit', 'Dragon'],
+        years: '1928, 1940, 1952, 1964, 1976, 1988, 2000, 2012, 2024'
+    },
+    snake: {
+        en: 'Snake', zh: '蛇', pinyin: 'Shé', emoji: '🐍',
+        char: '蛇',
+        philosophy: '"The path to wisdom is the willingness to shed who you were."',
+        story: [
+            `The snake arrived sixth, having coiled around the horse's hoof for the journey. When they reached shore, it uncoiled and stepped forward — and the horse, startled, stepped back, losing its place.`,
+            `The snake is misread by every culture that fears it. In Chinese tradition, it is the animal of wisdom, of deep thought, of the long view. It moves without hurry because it understands that timing matters more than speed.`,
+            `Born in the Year of the Snake, you are a transformer. Not of others — of yourself. Each version of you that you shed was not a failure; it was the necessary skin of who you were becoming. Your depth is not a difficulty. It is your inheritance.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Wisdom' },
+            { label: 'Hidden Gift', value: 'Intuition' },
+            { label: 'Life Theme', value: 'Renewal' },
+            { label: 'Element', value: 'Fire' }
+        ],
+        famous: ['Darwin', 'Audrey Hepburn', 'John F. Kennedy', 'Picasso', 'Taylor Swift'],
+        best: ['Ox', 'Rooster', 'Monkey'],
+        clash: ['Tiger', 'Pig', 'Snake'],
+        years: '1929, 1941, 1953, 1965, 1977, 1989, 2001, 2013, 2025'
+    },
+    horse: {
+        en: 'Horse', zh: '马', pinyin: 'Mǎ', emoji: '🐴',
+        char: '马',
+        philosophy: '"Life is not meant to be lived safely. It is meant to be lived passionately."',
+        story: [
+            `The horse galloped to the front of the race, certain of victory — until the snake uncoiled from its hoof at the shore, causing it to rear back in surprise. The snake stepped forward. The horse arrived seventh.`,
+            `The horse carries the energy of the open road: boundless, generous, alive. In Chinese culture, horses represent freedom and nobility — the animals that carried civilization across continents, that allowed humans to imagine distances they could not yet see.`,
+            `Born in the Year of the Horse, the world will try to make you settle. It will offer you shelter in exchange for stillness. Your aliveness — your insistence on feeling everything fully — is your greatest gift to any room you enter. Don't trade it.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Passion' },
+            { label: 'Hidden Gift', value: 'Freedom' },
+            { label: 'Life Theme', value: 'Movement' },
+            { label: 'Element', value: 'Fire' }
+        ],
+        famous: ['Genghis Khan', 'Isaac Newton', 'Rembrandt', 'Chopin', 'Emma Watson'],
+        best: ['Tiger', 'Goat', 'Dog'],
+        clash: ['Rat', 'Ox', 'Rabbit'],
+        years: '1930, 1942, 1954, 1966, 1978, 1990, 2002, 2014, 2026'
+    },
+    goat: {
+        en: 'Goat', zh: '羊', pinyin: 'Yáng', emoji: '🐑',
+        char: '羊',
+        philosophy: '"Beauty is not decoration. It is intelligence in a different form."',
+        story: [
+            `The goat arrived eighth — having crossed the river on a raft with the monkey and the rooster, a coalition of unlikely allies. It was the goat who suggested building the raft. Not the strongest animal in the race, but the most creative in finding a way through.`,
+            `In Chinese tradition, the goat is the animal of art, of harmony, of the intelligence that expresses itself through beauty rather than argument. It brings elegance to chaos, not because it is weak, but because it understands what lasts.`,
+            `Born in the Year of the Goat, your gentleness is misread as passivity. It is not. It is the radical act of insisting on beauty in a world that rewards noise. Your existence itself is a kind of blessing — for every room you enter, and every person you allow to stay.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Creativity' },
+            { label: 'Hidden Gift', value: 'Empathy' },
+            { label: 'Life Theme', value: 'Harmony' },
+            { label: 'Element', value: 'Earth' }
+        ],
+        famous: ['Michelangelo', 'Mark Twain', 'Julia Roberts', 'Bill Gates', 'Coco Chanel'],
+        best: ['Rabbit', 'Horse', 'Pig'],
+        clash: ['Ox', 'Dog', 'Rat'],
+        years: '1931, 1943, 1955, 1967, 1979, 1991, 2003, 2015, 2027'
+    },
+    monkey: {
+        en: 'Monkey', zh: '猴', pinyin: 'Hóu', emoji: '🐒',
+        char: '猴',
+        philosophy: '"Intelligence that is not rigid but fluid — wisdom expressed as play."',
+        story: [
+            `The monkey crossed the river ninth, having helped build the raft and navigated the current with characteristic ingenuity. It could have arrived earlier; it chose to solve a more interesting problem along the way.`,
+            `The monkey is the trickster-sage of the zodiac — the figure whose apparent chaos conceals profound understanding. In Chinese literature, the Monkey King Sun Wukong is the most beloved character precisely because he refuses all limits, challenges all hierarchies, and learns wisdom by breaking every rule.`,
+            `Born in the Year of the Monkey, your boundless capacity to reimagine problems — to find the solution that makes everyone else laugh and then gasp — is not immaturity. It is a form of mastery that only looks effortless.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Ingenuity' },
+            { label: 'Hidden Gift', value: 'Adaptability' },
+            { label: 'Life Theme', value: 'Innovation' },
+            { label: 'Element', value: 'Metal' }
+        ],
+        famous: ['Leonardo da Vinci', 'Charles Dickens', 'Julius Caesar', 'Celine Dion', 'Will Smith'],
+        best: ['Rat', 'Dragon', 'Snake'],
+        clash: ['Tiger', 'Pig', 'Monkey'],
+        years: '1932, 1944, 1956, 1968, 1980, 1992, 2004, 2016, 2028'
+    },
+    rooster: {
+        en: 'Rooster', zh: '鸡', pinyin: 'Jī', emoji: '🐓',
+        char: '鸡',
+        philosophy: '"The courage to speak truth clearly, before the world is ready to hear it."',
+        story: [
+            `The rooster arrived tenth after crossing the river with the goat and monkey on a raft. When they reached shore, it had been the rooster who first crowed to gather them all — who insisted, loudly and without apology, that the journey had to begin now.`,
+            `The rooster does not announce the sunrise to be noticed. It announces the sunrise because the sunrise is coming whether or not anyone is ready, and someone must say so. In Chinese tradition, the rooster is the animal of honesty, of punctuality, of the kind of clarity that others rely on even when they don't thank you for it.`,
+            `Born in the Year of the Rooster, your directness is not aggression. It is service. The world needs people who will say the true thing in the room where everyone is being politely silent. That is you. That has always been you.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Precision' },
+            { label: 'Hidden Gift', value: 'Honesty' },
+            { label: 'Life Theme', value: 'Clarity' },
+            { label: 'Element', value: 'Metal' }
+        ],
+        famous: ['Britney Spears', 'Beyoncé', 'Roger Federer', 'Catherine the Great', 'Elton John'],
+        best: ['Ox', 'Snake', 'Dragon'],
+        clash: ['Rabbit', 'Dog', 'Rooster'],
+        years: '1933, 1945, 1957, 1969, 1981, 1993, 2005, 2017, 2029'
+    },
+    dog: {
+        en: 'Dog', zh: '狗', pinyin: 'Gǒu', emoji: '🐕',
+        char: '狗',
+        philosophy: '"The highest form of strength is standing beside another without calculation."',
+        story: [
+            `The dog was among the best swimmers in the race — and arrived eleventh. It spent so long playing in the river that it forgot, for a time, about the race entirely. This is not failure. This is character.`,
+            `In every culture that has dogs, they are the symbol of unconditional loyalty — because loyalty is the most radical choice a creature can make. To commit without guarantee, to protect without contract, to love without keeping score: this is the dog's teaching.`,
+            `Born in the Year of the Dog, your devotion is your greatest gift. Not because it makes you useful — because it makes you rare. In a world of careful, calculated relationships, you offer something people have forgotten to hope for: someone who simply stays.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Loyalty' },
+            { label: 'Hidden Gift', value: 'Justice' },
+            { label: 'Life Theme', value: 'Protection' },
+            { label: 'Element', value: 'Earth' }
+        ],
+        famous:['Mother Teresa', 'Winston Churchill', 'Elvis Presley', 'Michael Jackson', 'Socrates'],
+        best: ['Tiger', 'Rabbit', 'Horse'],
+        clash: ['Dragon', 'Goat', 'Ox'],
+        years: '1934, 1946, 1958, 1970, 1982, 1994, 2006, 2018, 2030'
+    },
+    pig: {
+        en: 'Pig', zh: '猪', pinyin: 'Zhū', emoji: '🐖',
+        char: '猪',
+        philosophy: '"True completeness comes from receiving, fully, all that life offers."',
+        story: [
+            `The pig arrived last — twelfth. It had stopped to eat along the way, then taken a nap. When asked why it was late, it had no apology. It had lived the journey fully, and arrived at the end of a perfect day.`,
+            `The pig completes the zodiac cycle not as the loser, but as the resolution. In Chinese tradition, the pig is the symbol of good fortune, of abundance, of the wisdom that knows how to receive beauty without immediately trying to improve it. It holds the entire cycle in its contentment.`,
+            `Born in the Year of the Pig, your generosity is your cosmology. You understand, in some wordless place, that the world works best when everyone has enough. Your compassion is not naivety — it is the most sophisticated understanding of how life actually functions. You arrive last. You arrive whole.`
+        ],
+        traits: [
+            { label: 'Core Strength', value: 'Generosity' },
+            { label: 'Hidden Gift', value: 'Contentment' },
+            { label: 'Life Theme', value: 'Abundance' },
+            { label: 'Element', value: 'Water' }
+        ],
+        famous: ['Ernest Hemingway', 'Dalai Lama', 'Arnold Schwarzenegger', 'Woody Allen', 'Alfred Hitchcock'],
+        best: ['Rabbit', 'Goat', 'Tiger'],
+        clash: ['Snake', 'Monkey', 'Pig'],
+        years: '1935, 1947, 1959, 1971, 1983, 1995, 2007, 2019'
+    }
+};
+
+// ============================================================
+// Populate day select when month changes
+// ============================================================
+document.getElementById('birth-month').addEventListener('change', function() {
+    populateDays(parseInt(this.value), parseInt(document.getElementById('birth-year').value) || 2000);
+});
+
+document.getElementById('birth-year').addEventListener('change', function() {
+    const m = parseInt(document.getElementById('birth-month').value);
+    if (m) populateDays(m, parseInt(this.value) || 2000);
+});
+
+function populateDays(month, year) {
+    const daySelect = document.getElementById('birth-day');
+    const current = daySelect.value;
+    const daysInMonth = new Date(year, month, 0).getDate();
+    daySelect.innerHTML = '<option value="">Day</option>';
+    for (let d = 1; d <= daysInMonth; d++) {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        daySelect.appendChild(opt);
+    }
+    if (current && parseInt(current) <= daysInMonth) daySelect.value = current;
+}
+
+// ============================================================
+// ZODIAC CALCULATION
+// ============================================================
+function getChineseZodiac(year, month, day) {
+    // Determine if before or after Chinese New Year for this year
+    let lunarYear = year;
+    const cny = LUNAR_NEW_YEAR[year];
+    if (cny) {
+        const [cnyMonth, cnyDay] = cny;
+        if (month < cnyMonth || (month === cnyMonth && day < cnyDay)) {
+            lunarYear = year - 1;
+        }
+    }
+    // Calculate zodiac index
+    const idx = ((lunarYear - REFERENCE_YEAR) % 12 + 12) % 12;
+    return { zodiacKey: ZODIAC_CYCLE[idx], lunarYear };
+}
+
+// ============================================================
+// MAIN REVEAL FUNCTION
+// ============================================================
+function revealZodiac() {
+    const month = parseInt(document.getElementById('birth-month').value);
+    const day   = parseInt(document.getElementById('birth-day').value);
+    const year  = parseInt(document.getElementById('birth-year').value);
+    const errEl = document.getElementById('error-msg');
+
+    // Validation
+    errEl.textContent = '';
+    if (!month) { errEl.textContent = 'Please select your birth month.'; return; }
+    if (!day)   { errEl.textContent = 'Please select your birth day.'; return; }
+    if (!year || isNaN(year)) { errEl.textContent = 'Please enter your birth year.'; return; }
+    if (year < 1924 || year > 2030) {
+        errEl.textContent = 'Please enter a year between 1924 and 2030.'; return;
+    }
+
+    // Hide result, show ink animation
+    const resultSection = document.getElementById('result-section');
+    resultSection.style.display = 'none';
+    resultSection.classList.remove('visible', 'animated');
+
+    const inkStage = document.getElementById('ink-drop-stage');
+    inkStage.classList.add('active');
+
+    // Replace ink drop to restart animation
+    inkStage.innerHTML = '<div class="ink-drop"></div>';
+
+    setTimeout(() => {
+        inkStage.classList.remove('active');
+        renderResult(year, month, day);
+    }, 1400);
+}
+
+function renderResult(year, month, day) {
+    const { zodiacKey, lunarYear } = getChineseZodiac(year, month, day);
+    const z = ZODIAC[zodiacKey];
+
+    // Year label
+    const monthNames = ['January','February','March','April','May','June',
+                        'July','August','September','October','November','December'];
+    document.getElementById('result-year-label').textContent =
+        `${monthNames[month-1]} ${day}, ${year} · Lunar Year ${lunarYear}`;
+
+    // Core info
+    document.getElementById('zodiac-char').textContent   = z.char;
+    document.getElementById('zodiac-emoji').textContent  = z.emoji;
+    document.getElementById('zodiac-name-en').textContent = `Year of the ${z.en}`;
+    document.getElementById('zodiac-name-zh').textContent = z.zh;
+    document.getElementById('zodiac-pinyin').textContent  = z.pinyin;
+    document.getElementById('zodiac-philosophy').textContent = z.philosophy;
+
+    // Story
+    const storyEl = document.getElementById('zodiac-story');
+    storyEl.innerHTML = z.story.map(p => `<p>${p}</p>`).join('');
+
+    // Traits
+    const traitsEl = document.getElementById('traits-grid');
+    traitsEl.innerHTML = z.traits.map(t => `
+        <div class="trait">
+            <p class="trait-label">${t.label}</p>
+            <p class="trait-value">${t.value}</p>
+        </div>`).join('');
+
+    // Famous
+    const famousEl = document.getElementById('famous-list');
+    famousEl.innerHTML = z.famous.map(n => `<span class="famous-tag">${n}</span>`).join('');
+
+    // CTA
+    document.getElementById('cta-text').textContent =
+        `Your ${z.en} artwork is waiting. Bring it to your wall.`;
+
+    // Compatibility
+    document.getElementById('compat-best').innerHTML =
+        z.best.map(a => `<span class="compat-animal">${a}</span>`).join('');
+    document.getElementById('compat-clash').innerHTML =
+        z.clash.map(a => `<span class="compat-animal">${a}</span>`).join('');
+
+    // Highlight active thumb
+    document.querySelectorAll('.zodiac-thumb').forEach(el => {
+        el.classList.toggle('active-thumb', el.dataset.key === zodiacKey);
+    });
+
+    // Show result with animation
+    const resultSection = document.getElementById('result-section');
+    resultSection.classList.add('visible');
+    resultSection.style.display = 'block';
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            resultSection.classList.add('animated');
+            // Animate the character
+            setTimeout(() => {
+                document.getElementById('zodiac-char').classList.add('appear');
+            }, 200);
+        });
+    });
+
+    // Scroll to result
+    setTimeout(() => {
+        resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+}
+
+function tryAgain() {
+    const resultSection = document.getElementById('result-section');
+    resultSection.classList.remove('animated');
+    setTimeout(() => {
+        resultSection.style.display = 'none';
+        resultSection.classList.remove('visible');
+        document.getElementById('zodiac-char').classList.remove('appear');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 400);
+}
+
+// ============================================================
+// BUILD ALL ZODIAC GRID
+// ============================================================
+function buildAllZodiacGrid() {
+    const grid = document.getElementById('all-zodiac-grid');
+    ZODIAC_CYCLE.forEach(key => {
+        const z = ZODIAC[key];
+        const el = document.createElement('div');
+        el.className = 'zodiac-thumb';
+        el.dataset.key = key;
+        el.innerHTML = `
+            <span class="thumb-emoji">${z.emoji}</span>
+            <span class="thumb-en">${z.en}</span>
+            <span class="thumb-zh">${z.zh}</span>
+            <span class="thumb-years">${z.years}</span>`;
+        el.addEventListener('click', () => {
+            // Quick reveal by clicking on an animal
+            highlightAndRevealAnimal(key, z);
+        });
+        grid.appendChild(el);
+    });
+}
+
+function highlightAndRevealAnimal(key, z) {
+    // Show result card directly for the animal (with current year as placeholder)
+    const referenceYear = REFERENCE_YEAR + ZODIAC_CYCLE.indexOf(key);
+    document.getElementById('result-year-label').textContent =
+        `Year of the ${z.en} · ${z.years}`;
+    document.getElementById('zodiac-char').textContent   = z.char;
+    document.getElementById('zodiac-emoji').textContent  = z.emoji;
+    document.getElementById('zodiac-name-en').textContent = `Year of the ${z.en}`;
+    document.getElementById('zodiac-name-zh').textContent = z.zh;
+    document.getElementById('zodiac-pinyin').textContent  = z.pinyin;
+    document.getElementById('zodiac-philosophy').textContent = z.philosophy;
+
+    const storyEl = document.getElementById('zodiac-story');
+    storyEl.innerHTML = z.story.map(p => `<p>${p}</p>`).join('');
+
+    document.getElementById('traits-grid').innerHTML = z.traits.map(t => `
+        <div class="trait">
+            <p class="trait-label">${t.label}</p>
+            <p class="trait-value">${t.value}</p>
+        </div>`).join('');
+
+    document.getElementById('famous-list').innerHTML =
+        z.famous.map(n => `<span class="famous-tag">${n}</span>`).join('');
+    document.getElementById('cta-text').textContent =
+        `The ${z.en} artwork is waiting.`;
+    document.getElementById('compat-best').innerHTML =
+        z.best.map(a => `<span class="compat-animal">${a}</span>`).join('');
+    document.getElementById('compat-clash').innerHTML =
+        z.clash.map(a => `<span class="compat-animal">${a}</span>`).join('');
+
+    document.querySelectorAll('.zodiac-thumb').forEach(el => {
+        el.classList.toggle('active-thumb', el.dataset.key === key);
+    });
+
+    const resultSection = document.getElementById('result-section');
+    resultSection.style.display = 'block';
+    resultSection.classList.add('visible');
+
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        resultSection.classList.add('animated');
+        setTimeout(() => document.getElementById('zodiac-char').classList.add('appear'), 200);
+    }));
+
+    resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Init
+buildAllZodiacGrid();
+</script>
+</body>
+</html>

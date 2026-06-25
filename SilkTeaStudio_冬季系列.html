@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SilkTeaStudio · 冬季系列 · 二十四节气</title>
+<style>
+  :root {
+    --winter-void:    #050810;
+    --winter-deep:    #0a0f1e;
+    --winter-indigo:  #0f1a30;
+    --winter-slate:   #1a2540;
+    --winter-steel:   #2a3a58;
+    --winter-frost:   #c8d8e8;
+    --winter-snow:    #e8f0f8;
+    --winter-ice:     #f0f5fa;
+    --winter-plum:    #8b1a4a;
+    --winter-rose:    #c0285a;
+    --winter-silver:  #9ab0c8;
+    --winter-gold:    #c8a832;
+
+    --radius: 2px;
+    --transition: 0.35s ease;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', 'Songti SC', serif;
+    background: var(--winter-void);
+    color: var(--winter-snow);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── SNOWFLAKES ─── */
+  .snow-canvas {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+
+  .snowflake {
+    position: absolute;
+    top: -20px;
+    color: rgba(200, 216, 232, 0.6);
+    font-size: 1rem;
+    animation: snowfall linear infinite;
+    user-select: none;
+  }
+
+  @keyframes snowfall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0.1; }
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 64px;
+    background: rgba(5, 8, 16, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 168, 50, 0.2);
+  }
+
+  .nav-logo {
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--winter-silver);
+    text-decoration: none;
+    font-weight: normal;
+  }
+
+  .nav-seasons {
+    display: flex; gap: 0.25rem;
+  }
+
+  .season-tab {
+    padding: 0.3rem 1rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(232, 240, 248, 0.45);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+
+  .season-tab:hover { color: var(--winter-snow); border-color: rgba(200, 168, 50, 0.35); }
+  .season-tab.active {
+    color: var(--winter-silver);
+    border-color: var(--winter-silver);
+    background: rgba(154, 176, 200, 0.12);
+  }
+
+  /* ─── COUNTDOWN ─── */
+  .countdown-strip {
+    position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    height: 36px;
+    background: linear-gradient(135deg, #0d1428 0%, #181f35 100%);
+    border-bottom: 1px solid rgba(200, 168, 50, 0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: rgba(232, 240, 248, 0.75);
+  }
+
+  .countdown-strip .accent { color: var(--winter-gold); font-weight: bold; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 100px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+    background: radial-gradient(ellipse at 50% 40%, rgba(139, 26, 74, 0.12) 0%, transparent 65%),
+                radial-gradient(ellipse at 80% 80%, rgba(15, 26, 48, 0.8) 0%, transparent 60%),
+                linear-gradient(180deg, #050810 0%, #080d1a 50%, #050810 100%);
+    overflow: hidden;
+  }
+
+  /* Plum blossom decorative element */
+  .plum-silhouette {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    width: 380px;
+    height: 80%;
+    opacity: 0.12;
+    background-image:
+      radial-gradient(circle at 70% 30%, rgba(192, 40, 90, 0.8) 3px, transparent 3px),
+      radial-gradient(circle at 55% 38%, rgba(192, 40, 90, 0.8) 4px, transparent 4px),
+      radial-gradient(circle at 80% 22%, rgba(192, 40, 90, 0.8) 3px, transparent 3px),
+      radial-gradient(circle at 60% 55%, rgba(192, 40, 90, 0.8) 3px, transparent 3px),
+      radial-gradient(circle at 75% 48%, rgba(192, 40, 90, 0.8) 2px, transparent 2px),
+      radial-gradient(circle at 45% 65%, rgba(192, 40, 90, 0.8) 3px, transparent 3px),
+      radial-gradient(circle at 85% 62%, rgba(192, 40, 90, 0.8) 4px, transparent 4px);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    color: var(--winter-silver);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-title .zh { color: var(--winter-snow); display: block; }
+  .hero-title .en {
+    color: var(--winter-silver);
+    font-size: 0.38em;
+    letter-spacing: 0.3em;
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    max-width: 540px;
+    text-align: center;
+    color: rgba(232, 240, 248, 0.6);
+    font-size: 1rem;
+    line-height: 1.9;
+    margin: 1.5rem 0 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .btn-primary {
+    padding: 0.9rem 2.5rem;
+    background: linear-gradient(135deg, var(--winter-plum), var(--winter-rose));
+    color: var(--winter-snow);
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(139, 26, 74, 0.5);
+  }
+
+  .btn-outline {
+    padding: 0.9rem 2.5rem;
+    border: 1px solid var(--winter-silver);
+    color: var(--winter-silver);
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    background: rgba(154, 176, 200, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    color: rgba(232, 240, 248, 0.3);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes breathe { 0%,100%{opacity:0.3} 50%{opacity:0.7} }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SHARED ─── */
+  section { padding: 6rem 2rem; position: relative; z-index: 1; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--winter-silver);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--winter-snow);
+  }
+
+  .section-desc {
+    max-width: 600px;
+    color: rgba(232, 240, 248, 0.55);
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+
+  /* ─── INTERLUDE ─── */
+  .interlude {
+    background: linear-gradient(135deg, rgba(139, 26, 74, 0.1) 0%, rgba(15, 26, 48, 0.6) 100%);
+    border-left: 3px solid var(--winter-plum);
+    padding: 4.5rem 2rem;
+    text-align: center;
+    position: relative; z-index: 1;
+  }
+
+  .interlude blockquote {
+    font-size: clamp(1.1rem, 2.8vw, 1.7rem);
+    font-style: italic;
+    color: var(--winter-snow);
+    max-width: 680px;
+    margin: 0 auto 1rem;
+    line-height: 1.65;
+  }
+
+  .interlude cite {
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+    color: var(--winter-silver);
+  }
+
+  /* ─── CARDS ─── */
+  .cards-section {
+    background: rgba(0,0,0,0.3);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .term-card {
+    background: linear-gradient(145deg, rgba(26, 37, 64, 0.75), rgba(10, 15, 30, 0.9));
+    border: 1px solid rgba(154, 176, 200, 0.15);
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.35s ease;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .term-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--card-accent, rgba(139, 26, 74, 0.08));
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .term-card:hover { transform: translateY(-6px); border-color: rgba(154, 176, 200, 0.4); }
+  .term-card:hover::before { opacity: 1; }
+  .term-card.revealed { opacity: 1; transform: translateY(0); }
+
+  .card-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  .card-names {
+    margin-bottom: 0.5rem;
+    display: flex; align-items: baseline; gap: 0.6rem;
+  }
+
+  .card-zh {
+    font-size: 1.6rem;
+    color: var(--winter-snow);
+    font-weight: normal;
+  }
+
+  .card-en {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--winter-silver);
+    text-transform: uppercase;
+  }
+
+  .card-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: rgba(232, 240, 248, 0.35);
+    margin-bottom: 1.2rem;
+  }
+
+  .card-story {
+    font-size: 0.9rem;
+    color: rgba(232, 240, 248, 0.7);
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-philosophy {
+    font-size: 0.82rem;
+    color: var(--winter-gold);
+    font-style: italic;
+    border-top: 1px solid rgba(154, 176, 200, 0.2);
+    padding-top: 1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .card-price { font-size: 1.1rem; color: var(--winter-gold); }
+
+  .card-buy {
+    padding: 0.5rem 1.4rem;
+    background: transparent;
+    border: 1px solid;
+    border-color: var(--card-btn-color, var(--winter-plum));
+    color: var(--card-btn-color, var(--winter-plum));
+    font-family: inherit;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .card-buy:hover {
+    background: var(--card-btn-color, var(--winter-plum));
+    color: var(--winter-snow);
+    transform: translateY(-2px);
+  }
+
+  /* ─── SOLSTICE FEATURE ─── */
+  .solstice-section {
+    text-align: center;
+    padding: 7rem 2rem;
+    background: radial-gradient(ellipse at 50% 50%, rgba(200, 168, 50, 0.08) 0%, transparent 65%);
+  }
+
+  .solstice-glyph {
+    font-size: 5rem;
+    display: block;
+    margin: 0 auto 1.5rem;
+    animation: icePulse 4s ease-in-out infinite;
+  }
+
+  @keyframes icePulse {
+    0%,100% { filter: drop-shadow(0 0 6px rgba(200, 168, 50, 0.3)); }
+    50%      { filter: drop-shadow(0 0 20px rgba(200, 168, 50, 0.65)); }
+  }
+
+  .solstice-verse {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    color: rgba(232, 240, 248, 0.8);
+    max-width: 520px;
+    margin: 0 auto 0.8rem;
+    line-height: 2;
+  }
+
+  .solstice-attr {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--winter-silver);
+  }
+
+  /* ─── STATS ─── */
+  .stats-ribbon {
+    display: flex; flex-wrap: wrap;
+    background: linear-gradient(135deg, #0d1428, rgba(10, 15, 30, 0.95));
+    border-top: 1px solid rgba(154, 176, 200, 0.15);
+    border-bottom: 1px solid rgba(154, 176, 200, 0.15);
+    position: relative; z-index: 1;
+  }
+
+  .stat-item {
+    flex: 1; min-width: 180px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-right: 1px solid rgba(154, 176, 200, 0.12);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .stat-item:last-child { border-right: none; }
+  .stat-item.revealed { opacity: 1; transform: translateY(0); }
+
+  .stat-num {
+    font-size: 2.4rem;
+    color: var(--winter-silver);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: rgba(232, 240, 248, 0.4);
+    text-transform: uppercase;
+  }
+
+  /* ─── PLUM MANIFESTO ─── */
+  .plum-section {
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, rgba(139, 26, 74, 0.08) 0%, rgba(5, 8, 16, 0.95) 100%);
+    position: relative; z-index: 1;
+  }
+
+  .plum-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+
+  .plum-card {
+    border: 1px solid rgba(139, 26, 74, 0.25);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: var(--transition);
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  .plum-card.revealed { opacity: 1; transform: scale(1); }
+  .plum-card:hover { border-color: rgba(192, 40, 90, 0.5); background: rgba(139, 26, 74, 0.08); }
+
+  .plum-icon { font-size: 2rem; display: block; margin-bottom: 0.8rem; }
+  .plum-title { font-size: 1.1rem; color: var(--winter-snow); margin-bottom: 0.5rem; }
+  .plum-desc { font-size: 0.85rem; color: rgba(232, 240, 248, 0.55); line-height: 1.7; }
+
+  /* ─── BUNDLE ─── */
+  .bundle-section {
+    padding: 7rem 2rem;
+    text-align: center;
+    background: linear-gradient(180deg, #050810 0%, #080c1a 50%, #050810 100%);
+    position: relative; z-index: 1;
+    overflow: hidden;
+  }
+
+  .bundle-section::before {
+    content: '冬至';
+    position: absolute;
+    font-size: 20rem;
+    color: rgba(154, 176, 200, 0.04);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .bundle-box {
+    position: relative;
+    max-width: 620px;
+    margin: 0 auto;
+    border: 1px solid rgba(154, 176, 200, 0.25);
+    padding: 3.5rem;
+    background: rgba(26, 37, 64, 0.4);
+    backdrop-filter: blur(8px);
+  }
+
+  .bundle-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--winter-plum);
+    color: var(--winter-snow);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    padding: 0.35rem 1.2rem;
+    white-space: nowrap;
+  }
+
+  .bundle-title {
+    font-size: 1.6rem;
+    font-weight: normal;
+    color: var(--winter-snow);
+    margin-bottom: 0.5rem;
+  }
+
+  .bundle-subtitle {
+    font-size: 0.85rem;
+    color: rgba(232, 240, 248, 0.45);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+  }
+
+  .bundle-items {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .bundle-item {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(154, 176, 200, 0.25);
+    font-size: 0.8rem;
+    color: rgba(232, 240, 248, 0.65);
+    letter-spacing: 0.06em;
+  }
+
+  .bundle-original {
+    font-size: 0.9rem;
+    color: rgba(232, 240, 248, 0.35);
+    text-decoration: line-through;
+    margin-bottom: 0.3rem;
+  }
+
+  .bundle-price {
+    font-size: 2.4rem;
+    color: var(--winter-gold);
+    line-height: 1;
+  }
+
+  .bundle-save {
+    font-size: 0.78rem;
+    color: var(--winter-silver);
+    letter-spacing: 0.1em;
+    margin-top: 0.4rem;
+    margin-bottom: 2rem;
+  }
+
+  /* ─── ALL SEASONS BANNER ─── */
+  .all-seasons {
+    padding: 5rem 2rem;
+    background: linear-gradient(135deg, #08050f 0%, #0d0a1a 100%);
+    text-align: center;
+    position: relative; z-index: 1;
+    border-top: 1px solid rgba(200, 168, 50, 0.15);
+  }
+
+  .all-seasons-title {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: normal;
+    color: var(--winter-snow);
+    margin-bottom: 0.6rem;
+  }
+
+  .all-seasons-sub {
+    font-size: 0.85rem;
+    color: rgba(232, 240, 248, 0.45);
+    letter-spacing: 0.1em;
+    margin-bottom: 2.5rem;
+  }
+
+  .seasons-nav {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+
+  .season-link {
+    padding: 0.7rem 1.8rem;
+    border: 1px solid rgba(232, 240, 248, 0.2);
+    color: rgba(232, 240, 248, 0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    transition: var(--transition);
+  }
+
+  .season-link:hover {
+    border-color: var(--winter-gold);
+    color: var(--winter-gold);
+    background: rgba(200, 168, 50, 0.06);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--winter-void);
+    border-top: 1px solid rgba(154, 176, 200, 0.15);
+    padding: 3.5rem 2rem;
+    text-align: center;
+    position: relative; z-index: 1;
+  }
+
+  .footer-logo {
+    font-size: 1.2rem;
+    color: var(--winter-silver);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links a {
+    color: rgba(232, 240, 248, 0.4);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    transition: color 0.25s;
+  }
+
+  .footer-links a:hover { color: var(--winter-silver); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(232, 240, 248, 0.25);
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<!-- SNOW -->
+<div class="snow-canvas" id="snowCanvas"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">SilkTeaStudio · 丝茶工坊</a>
+  <div class="nav-seasons">
+    <a class="season-tab" href="SilkTeaStudio_夏季系列.html">春夏</a>
+    <a class="season-tab" href="SilkTeaStudio_秋季系列.html">秋 Autumn</a>
+    <a class="season-tab active" href="#">冬 Winter</a>
+    <a class="season-tab" href="SilkTeaStudio_敦煌系列.html">敦煌</a>
+  </div>
+</nav>
+
+<!-- COUNTDOWN -->
+<div class="countdown-strip" id="countdownStrip">
+  <span>正在计算节气倒计时…</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="plum-silhouette"></div>
+  <p class="hero-eyebrow">二十四节气 · 冬季系列</p>
+  <h1 class="hero-title">
+    <span class="zh">冬藏六节</span>
+    <span class="en">Six Seasons of Winter</span>
+  </h1>
+  <p class="hero-subtitle">
+    万物归藏，天地缄默。<br>
+    寒中有韵，雪里藏诗。<br>
+    从立冬到大寒，六幅水墨，凝固冬日最深的静与美。
+  </p>
+  <div class="hero-cta">
+    <a class="btn-primary" href="#collection">探索冬藏 · Explore Collection</a>
+    <a class="btn-outline" href="#bundle">完整套装 · Complete Set</a>
+  </div>
+  <div class="scroll-indicator">↓ scroll</div>
+</section>
+
+<!-- INTERLUDE -->
+<div class="interlude">
+  <blockquote>
+    "墙角数枝梅，凌寒独自开。遥知不是雪，为有暗香来。"
+  </blockquote>
+  <cite>— 王安石《梅花》· Wang Anshi, "Plum Blossom" · Song Dynasty</cite>
+</div>
+
+<!-- STATS -->
+<div class="stats-ribbon">
+  <div class="stat-item" data-delay="0">
+    <span class="stat-num">6</span>
+    <span class="stat-label">Winter Solar Terms</span>
+  </div>
+  <div class="stat-item" data-delay="100">
+    <span class="stat-num">90</span>
+    <span class="stat-label">Days of Winter</span>
+  </div>
+  <div class="stat-item" data-delay="200">
+    <span class="stat-num">冬至</span>
+    <span class="stat-label">The Shortest Day</span>
+  </div>
+  <div class="stat-item" data-delay="300">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Digital · Never Fades</span>
+  </div>
+</div>
+
+<!-- CARDS -->
+<section class="cards-section" id="collection">
+  <div style="max-width:1100px; margin:0 auto 4rem;">
+    <p class="section-label">六节精选</p>
+    <h2 class="section-title">冬季二十四节气水墨系列</h2>
+    <p class="section-desc">冬日六节，每一节各有其深意。水墨以极简笔法，捕捉那些只有冬天才懂得的安静与力量。</p>
+  </div>
+  <div class="cards-grid">
+
+    <!-- 立冬 -->
+    <div class="term-card"
+         style="--card-accent: rgba(60, 80, 120, 0.15); --card-btn-color: #6080b0;">
+      <span class="card-emoji">🍂</span>
+      <div class="card-names">
+        <span class="card-zh">立冬</span>
+        <span class="card-en">Start of Winter</span>
+      </div>
+      <p class="card-date">约 2026年11月7日</p>
+      <p class="card-story">
+        立冬一到，天地间仿佛按下了静音键。最后的枯叶悬在枝头，风来则落，无声无息。
+        水墨以最干的笔触写枯木，墨色极淡，近乎留白——这是冬的序章，是生命学习沉默的开始。
+      </p>
+      <p class="card-philosophy">"冬者，万物之所终始也。" — 《管子》· 结束即是新的开始。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 小雪 -->
+    <div class="term-card"
+         style="--card-accent: rgba(180, 200, 220, 0.08); --card-btn-color: #8ab0c8;">
+      <span class="card-emoji">🌨️</span>
+      <div class="card-names">
+        <span class="card-zh">小雪</span>
+        <span class="card-en">Minor Snow</span>
+      </div>
+      <p class="card-date">约 2026年11月22日</p>
+      <p class="card-story">
+        小雪时节，雪尚轻浅，落地即化。天空的灰是最柔软的灰，是雪在犹豫。
+        笔墨以极淡的花青渲染天空，留出大片空白为即将到来的雪做准备——未到之物，
+        有时比已至之物更有力量。
+      </p>
+      <p class="card-philosophy">"千里黄云白日曛，北风吹雁雪纷纷。" — 高适 · 大雪未至，先感其寒。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 大雪 -->
+    <div class="term-card"
+         style="--card-accent: rgba(200, 210, 230, 0.08); --card-btn-color: #a0b8d0;">
+      <span class="card-emoji">❄️</span>
+      <div class="card-names">
+        <span class="card-zh">大雪</span>
+        <span class="card-en">Major Snow</span>
+      </div>
+      <p class="card-date">约 2026年12月7日</p>
+      <p class="card-story">
+        大雪覆盖一切。山峦失去棱角，村庄失去轮廓，只剩下一个白茫茫的世界。
+        水墨此刻最大胆的动作是"不画"——大面积留白即是大雪，几根墨线是压弯的松枝，
+        是整个冬天最诚实的构图。
+      </p>
+      <p class="card-philosophy">"忽如一夜春风来，千树万树梨花开。" — 岑参 · 雪，是冬天的春天。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 冬至 -->
+    <div class="term-card"
+         style="--card-accent: rgba(200, 168, 50, 0.1); --card-btn-color: #c8a832;">
+      <span class="card-emoji">🌑</span>
+      <div class="card-names">
+        <span class="card-zh">冬至</span>
+        <span class="card-en">Winter Solstice</span>
+      </div>
+      <p class="card-date">约 2026年12月22日</p>
+      <p class="card-story">
+        一年之中，昼最短夜最长的这一天。阴极而阳生——黑暗到达顶点的那一刻，
+        光明悄然转身。冬至是中国人最重要的节气，古代称为"冬节"，地位等同新年。
+        水墨以浓墨绘一轮深夜圆月，月晕之中，是一丝即将破晓的金光。
+      </p>
+      <p class="card-philosophy">"冬至一阳生。" — 物极必反，这是宇宙最古老的承诺。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 小寒 -->
+    <div class="term-card"
+         style="--card-accent: rgba(139, 26, 74, 0.12); --card-btn-color: #c0285a;">
+      <span class="card-emoji">🌸</span>
+      <div class="card-names">
+        <span class="card-zh">小寒</span>
+        <span class="card-en">Minor Cold</span>
+      </div>
+      <p class="card-date">约 2027年1月6日</p>
+      <p class="card-story">
+        小寒往往比大寒更冷，是一年中体感最寒的节气。然而正是此时，梅花开始绽放。
+        越冷越开——这是梅花的倔强，也是水墨最钟爱的主题。
+        一枝横斜入画，几朵五瓣梅花，以朱砂点就，灼灼如火，对抗凛冬。
+      </p>
+      <p class="card-philosophy">"宝剑锋从磨砺出，梅花香自苦寒来。" — 逆境，是美的必要条件。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 大寒 -->
+    <div class="term-card"
+         style="--card-accent: rgba(100, 120, 160, 0.12); --card-btn-color: #7890c0;">
+      <span class="card-emoji">🔥</span>
+      <div class="card-names">
+        <span class="card-zh">大寒</span>
+        <span class="card-en">Major Cold</span>
+      </div>
+      <p class="card-date">约 2027年1月20日</p>
+      <p class="card-story">
+        大寒，冬之终，春之前。天地在最冷的时刻开始酝酿暖意。
+        古人在大寒时准备年货、扫尘、祭祖——每一个仪式，都是对冬天的告别与对春天的迎接。
+        水墨以写意笔法绘炉火，烟气袅袅，窗外大雪，室内人家，是一幅最暖的冬日图。
+      </p>
+      <p class="card-philosophy">"大寒须守火，无事莫出门。" — 最后的严冬，孕育最深的期待。</p>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOLSTICE FEATURE -->
+<div class="solstice-section">
+  <span class="solstice-glyph">🌑</span>
+  <p class="solstice-verse">
+    "天时人事日相催，<br>
+    冬至阳生春又来。"
+  </p>
+  <p class="solstice-attr">— 杜甫《小至》· Du Fu · Tang Dynasty</p>
+</div>
+
+<!-- PLUM MANIFESTO -->
+<section class="plum-section">
+  <div style="max-width:900px; margin:0 auto;">
+    <p class="section-label">为什么选择冬日水墨</p>
+    <h2 class="section-title">寒梅的四重境界</h2>
+    <p class="section-desc">古代文人为何最爱冬日题材？因为水墨与严冬共享同一种美学语言。</p>
+  </div>
+  <div class="plum-grid">
+    <div class="plum-card">
+      <span class="plum-icon">⬜</span>
+      <p class="plum-title">以白为雪</p>
+      <p class="plum-desc">水墨留白即是积雪，不着一笔而满纸皆雪——这是东方艺术的最高境界。</p>
+    </div>
+    <div class="plum-card">
+      <span class="plum-icon">🖊️</span>
+      <p class="plum-title">干笔写寒</p>
+      <p class="plum-desc">枯笔飞白，笔墨中带着冷意。只有冬天，才能让笔法与季节完全合一。</p>
+    </div>
+    <div class="plum-card">
+      <span class="plum-icon">🌸</span>
+      <p class="plum-title">一点朱砂</p>
+      <p class="plum-desc">满幅墨色之中，一点梅红如烈火。极简构图里藏着最强烈的生命力。</p>
+    </div>
+    <div class="plum-card">
+      <span class="plum-icon">🌀</span>
+      <p class="plum-title">藏气于静</p>
+      <p class="plum-desc">越安静的画面，越有内力。冬日水墨让人在喧嚣的现代空间里，找回一处静土。</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLE -->
+<section class="bundle-section" id="bundle">
+  <div class="bundle-box">
+    <div class="bundle-badge">WINTER COMPLETE COLLECTION</div>
+    <h2 class="bundle-title">冬藏六节 · 完整收藏套装</h2>
+    <p class="bundle-subtitle">Six Prints · Instant Download · 300 DPI · Multiple Sizes</p>
+    <div class="bundle-items">
+      <span class="bundle-item">🍂 立冬</span>
+      <span class="bundle-item">🌨️ 小雪</span>
+      <span class="bundle-item">❄️ 大雪</span>
+      <span class="bundle-item">🌑 冬至</span>
+      <span class="bundle-item">🌸 小寒</span>
+      <span class="bundle-item">🔥 大寒</span>
+    </div>
+    <p class="bundle-original">单独购买 $149.94</p>
+    <p class="bundle-price">$99</p>
+    <p class="bundle-save">节省 $50.94 · Save 34%</p>
+    <a class="btn-primary" href="#">收藏完整冬季 · Get Complete Set</a>
+  </div>
+</section>
+
+<!-- ALL SEASONS -->
+<div class="all-seasons">
+  <h2 class="all-seasons-title">四季完整收藏 · All Seasons Collection</h2>
+  <p class="all-seasons-sub">春 · 夏 · 秋 · 冬 · 敦煌 — 完整的东方水墨世界</p>
+  <div class="seasons-nav">
+    <a class="season-link" href="SilkTeaStudio_夏季系列.html">🌿 春夏系列</a>
+    <a class="season-link" href="SilkTeaStudio_秋季系列.html">🍁 秋季系列</a>
+    <a class="season-link" href="SilkTeaStudio_敦煌系列.html">✨ 敦煌系列</a>
+    <a class="season-link" href="chinese_zodiac_1.html">🐉 生肖系列</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">SilkTeaStudio · 丝茶工坊</p>
+  <div class="footer-links">
+    <a href="SilkTeaStudio_高级版店铺页面_优化版.html">主页 Home</a>
+    <a href="SilkTeaStudio_秋季系列.html">秋季系列</a>
+    <a href="SilkTeaStudio_夏季系列.html">夏季系列</a>
+    <a href="SilkTeaStudio_敦煌系列.html">敦煌系列</a>
+    <a href="chinese_zodiac_1.html">生肖计算器</a>
+  </div>
+  <p class="footer-copy">© 2026 SilkTeaStudio · All artwork original · Digital prints for personal use</p>
+</footer>
+
+<script>
+// ─── SNOW ───
+(function() {
+  const canvas = document.getElementById('snowCanvas');
+  const flakes = ['❄', '✦', '·', '∗', '❅'];
+  const COUNT = 30;
+  for (let i = 0; i < COUNT; i++) {
+    const f = document.createElement('div');
+    f.className = 'snowflake';
+    f.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+    f.style.cssText = `
+      left: ${Math.random() * 100}%;
+      font-size: ${0.6 + Math.random() * 0.8}rem;
+      animation-duration: ${10 + Math.random() * 15}s;
+      animation-delay: ${Math.random() * 15}s;
+      opacity: ${0.2 + Math.random() * 0.5};
+    `;
+    canvas.appendChild(f);
+  }
+})();
+
+// ─── COUNTDOWN ───
+(function() {
+  const SOLAR_TERMS_WINTER = [
+    { name: '立冬', en: 'Start of Winter',  date: new Date(2026, 10,  7) },
+    { name: '小雪', en: 'Minor Snow',        date: new Date(2026, 10, 22) },
+    { name: '大雪', en: 'Major Snow',        date: new Date(2026, 11,  7) },
+    { name: '冬至', en: 'Winter Solstice',   date: new Date(2026, 11, 22) },
+    { name: '小寒', en: 'Minor Cold',        date: new Date(2027,  0,  6) },
+    { name: '大寒', en: 'Major Cold',        date: new Date(2027,  0, 20) },
+  ];
+
+  const strip = document.getElementById('countdownStrip');
+
+  function update() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    for (const term of SOLAR_TERMS_WINTER) {
+      const diff = Math.ceil((term.date - today) / 86400000);
+      if (diff > 0) {
+        strip.innerHTML = '<span class="accent">' + term.name + ' · ' + term.en + '</span>'
+          + '&nbsp;&nbsp;arrives in&nbsp;&nbsp;'
+          + '<span class="accent">' + diff + ' days</span>'
+          + '&nbsp;&nbsp;·&nbsp;&nbsp;冬季系列 现已上架';
+        return;
+      }
+    }
+    strip.innerHTML = '冬季系列已全部上架 · <span class="accent">春季系列</span> 即将回归';
+  }
+
+  update();
+})();
+
+// ─── SCROLL REVEAL ───
+(function() {
+  const cards  = document.querySelectorAll('.term-card');
+  const stats  = document.querySelectorAll('.stat-item');
+  const plums  = document.querySelectorAll('.plum-card');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const delay = parseInt(el.dataset.delay || 0);
+      setTimeout(() => el.classList.add('revealed'), delay);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach((card, i) => {
+    card.style.transitionDelay = i * 80 + 'ms';
+    io.observe(card);
+  });
+
+  stats.forEach(el => io.observe(el));
+
+  plums.forEach((el, i) => {
+    el.style.transition = 'opacity 0.6s ease ' + (i * 100) + 'ms, transform 0.6s ease ' + (i * 100) + 'ms, border-color 0.35s ease, background 0.35s ease';
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

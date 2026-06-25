@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echoes of Ink · 墨的回声 — Eastern Ink Painting for the Modern Soul</title>
+<meta name="description" content="Echoes of Ink offers original Chinese ink wash paintings and digital art prints — sumi-e landscapes, botanical studies, and abstract zen compositions created for homes that choose stillness over noise. Instant download, 300 DPI, archival quality.">
+<meta property="og:title" content="Echoes of Ink · 墨的回声">
+<meta property="og:description" content="Eastern ink painting for the modern soul. Not decoration — a daily practice of stillness.">
+<style>
+  :root {
+    --ink:      #1c1c1c;
+    --paper:    #faf9f5;
+    --fog:      #f0ede4;
+    --mist:     #e2ddd3;
+    --ash:      #9a9690;
+    --seal:     #c1312a;
+    --charcoal: #3d3b35;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  img { display: block; max-width: 100%; }
+
+  /* ── BANNER ── */
+  .banner-wrap {
+    width: 100%;
+    background: var(--paper);
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .banner-wrap svg { display: block; width: 100%; }
+
+  /* ── NAV STRIP ── */
+  .nav-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 4vw;
+    border-bottom: 1px solid var(--mist);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: var(--ash);
+  }
+
+  .nav-strip a {
+    color: var(--ash);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  .nav-strip a:hover { color: var(--seal); }
+
+  .nav-links { display: flex; gap: 2rem; }
+
+  /* ── MANIFESTO ── */
+  .manifesto {
+    padding: 7vw 4vw 6vw;
+    text-align: center;
+  }
+
+  .manifesto-text {
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--ink);
+    max-width: 820px;
+    margin: 0 auto 1.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .manifesto-sub {
+    font-size: 0.82rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ash);
+  }
+
+  .manifesto-line {
+    width: 48px;
+    height: 1px;
+    background: var(--seal);
+    margin: 1.8rem auto;
+    opacity: 0.7;
+  }
+
+  /* ── PRODUCTS ── */
+  .products-section {
+    padding: 0 4vw 8vw;
+  }
+
+  .products-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ash);
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem 2.5rem;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover { transform: translateY(-4px); }
+
+  .product-img-wrap {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: var(--fog);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 1.4rem;
+    border: 1px solid var(--mist);
+  }
+
+  /* Placeholder ink artwork */
+  .product-img-wrap svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-series {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-bottom: 0.4rem;
+  }
+
+  .product-name {
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .product-desc {
+    font-size: 0.85rem;
+    color: var(--charcoal);
+    line-height: 1.75;
+    margin-bottom: 1.1rem;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--mist);
+  }
+
+  .product-price {
+    font-size: 1rem;
+    color: var(--charcoal);
+    letter-spacing: 0.05em;
+  }
+
+  .product-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 1px;
+    transition: color 0.25s, border-color 0.25s;
+  }
+
+  .product-cta:hover { color: var(--seal); border-color: var(--seal); }
+
+  /* ── ABOUT ── */
+  .about-section {
+    padding: 8vw 4vw;
+    background: var(--fog);
+    border-top: 1px solid var(--mist);
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .about-inner {
+    max-width: 660px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .about-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--seal);
+    margin-bottom: 2rem;
+  }
+
+  .about-title {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 2rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .about-body {
+    font-size: 1rem;
+    line-height: 1.95;
+    color: var(--charcoal);
+    font-family: system-ui, -apple-system, sans-serif;
+    text-align: left;
+  }
+
+  .about-seal {
+    width: 52px;
+    height: 52px;
+    margin: 2.5rem auto 0;
+    opacity: 0.75;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 8vw 4vw;
+    text-align: center;
+  }
+
+  .cta-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-text {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: var(--charcoal);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 1rem 3rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .cta-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .cta-note {
+    margin-top: 1.2rem;
+    font-size: 0.76rem;
+    color: var(--ash);
+    letter-spacing: 0.08em;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 4vw;
+    border-top: 1px solid var(--mist);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--charcoal);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--ash);
+    letter-spacing: 0.08em;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .nav-links { gap: 1.2rem; }
+    .products-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── BANNER SVG (inline, scales to full width) ── -->
+<div class="banner-wrap">
+<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Echoes of Ink · 墨的回声 — Eastern ink painting shop banner">
+  <!-- Rice paper background -->
+  <rect width="1200" height="300" fill="#faf9f5"/>
+
+  <!-- Subtle paper texture marks -->
+  <line x1="0" y1="148" x2="1200" y2="151" stroke="#1c1c1c" stroke-width="0.3" opacity="0.04"/>
+  <line x1="0" y1="210" x2="1200" y2="208" stroke="#1c1c1c" stroke-width="0.2" opacity="0.03"/>
+
+  <!-- Far mountains (ghost-like, atmospheric) -->
+  <path d="M 0,235 Q 80,205 160,218 Q 240,230 330,200 Q 420,170 510,188 Q 600,205 690,180 Q 780,155 870,172 Q 960,188 1050,175 Q 1130,163 1200,178 L 1200,300 L 0,300 Z"
+        fill="#1c1c1c" opacity="0.045"/>
+
+  <!-- Mid mountains -->
+  <path d="M 0,265 Q 60,248 120,255 Q 190,263 260,238 Q 330,212 400,228 Q 470,243 540,222 Q 610,200 680,218 Q 750,235 820,218 Q 890,200 960,215 Q 1030,228 1100,218 Q 1155,210 1200,222 L 1200,300 L 0,300 Z"
+        fill="#1c1c1c" opacity="0.07"/>
+
+  <!-- Near mountain peak (right side only) -->
+  <path d="M 780,300 Q 840,258 890,220 Q 925,196 960,210 Q 1000,227 1040,265 Q 1075,290 1200,300 Z"
+        fill="#1c1c1c" opacity="0.13"/>
+
+  <!-- A few dry brush strokes (texture, upper right) -->
+  <line x1="980" y1="85" x2="1060" y2="78" stroke="#1c1c1c" stroke-width="0.8" opacity="0.08" stroke-linecap="round"/>
+  <line x1="1000" y1="95" x2="1080" y2="91" stroke="#1c1c1c" stroke-width="0.5" opacity="0.06" stroke-linecap="round"/>
+  <line x1="990" y1="105" x2="1050" y2="103" stroke="#1c1c1c" stroke-width="0.4" opacity="0.05" stroke-linecap="round"/>
+
+  <!-- Shop name: English -->
+  <text x="78" y="122" font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'Times New Roman', Georgia, serif"
+        font-size="54" font-style="italic" font-weight="400" fill="#1c1c1c" letter-spacing="1" opacity="0.92">Echoes of Ink</text>
+
+  <!-- Thin rule under title -->
+  <line x1="78" y1="140" x2="285" y2="140" stroke="#1c1c1c" stroke-width="0.7" opacity="0.3"/>
+
+  <!-- Chinese name -->
+  <text x="80" y="170" font-family="'Songti SC', 'SimSun', 'Times New Roman', serif"
+        font-size="24" font-weight="400" fill="#1c1c1c" letter-spacing="6" opacity="0.6">墨的回声</text>
+
+  <!-- Tagline -->
+  <text x="80" y="202" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="13" font-weight="300" fill="#1c1c1c" letter-spacing="3.5" opacity="0.45">EASTERN INK PAINTING  ·  DIGITAL ART PRINTS</text>
+
+  <!-- Red seal (small, bottom of title block) -->
+  <g transform="translate(317, 102) rotate(8)">
+    <rect x="0" y="0" width="36" height="36" fill="#c1312a" rx="2" opacity="0.88"/>
+    <text x="18" y="26" font-family="'Songti SC', 'SimSun', serif" font-size="20"
+          text-anchor="middle" fill="#faf9f5" font-weight="400" opacity="0.95">墨</text>
+  </g>
+</svg>
+</div>
+
+<!-- ── NAV STRIP ── -->
+<nav class="nav-strip" aria-label="Site navigation">
+  <span class="footer-logo">Echoes of Ink · 墨的回声</span>
+  <div class="nav-links">
+    <a href="#collection">Collection</a>
+    <a href="#about">About</a>
+    <a href="YOUR_ETSY_SHOP_URL" target="_blank" rel="noopener">Etsy Shop →</a>
+  </div>
+</nav>
+
+<!-- ── MANIFESTO ── -->
+<section class="manifesto">
+  <p class="manifesto-text">"Ink does not decorate.<br>It remembers."</p>
+  <div class="manifesto-line"></div>
+  <p class="manifesto-sub">Eastern art for homes that choose stillness over noise</p>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section class="products-section" id="collection">
+  <p class="products-label">Selected Works · 精选作品</p>
+  <div class="products-grid">
+
+    <!-- Product 01: Mountain Landscape -->
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <!-- Placeholder SVG artwork: Mountain / 山 -->
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"
+             alt="Silence Before Dawn – Chinese Ink Wash Mountain Landscape, Sumi-e Wall Art Print for Contemplative Spaces, Zen Minimalist Asian Decor">
+          <rect width="300" height="400" fill="#f5f2eb"/>
+          <path d="M 0,340 Q 50,300 100,320 Q 150,340 200,295 Q 240,260 300,290 L 300,400 L 0,400 Z" fill="#1c1c1c" opacity="0.08"/>
+          <path d="M 30,360 Q 80,330 130,350 Q 180,368 230,335 Q 265,310 300,330 L 300,400 L 0,400 Z" fill="#1c1c1c" opacity="0.13"/>
+          <path d="M 60,400 Q 100,350 140,310 Q 165,285 180,295 Q 210,315 240,370 Q 260,395 300,400 Z" fill="#1c1c1c" opacity="0.18"/>
+          <text x="150" y="165" font-family="'Songti SC','SimSun',serif" font-size="80"
+                text-anchor="middle" fill="#1c1c1c" opacity="0.06">山</text>
+          <line x1="60" y1="200" x2="240" y2="198" stroke="#1c1c1c" stroke-width="0.5" opacity="0.12"/>
+          <line x1="80" y1="215" x2="220" y2="214" stroke="#1c1c1c" stroke-width="0.3" opacity="0.08"/>
+        </svg>
+      </div>
+      <p class="product-series">山水 · Landscape</p>
+      <h2 class="product-name">Silence Before Dawn</h2>
+      <p class="product-desc">Ink wash mountains in the language of mist. The moment before the world wakes — captured, held, yours.</p>
+      <div class="product-footer">
+        <span class="product-price">$24.99 · Instant Download</span>
+        <a class="product-cta" href="YOUR_ETSY_SHOP_URL" target="_blank" rel="noopener">View on Etsy</a>
+      </div>
+    </article>
+
+    <!-- Product 02: Plum Blossom -->
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <!-- Placeholder SVG artwork: Plum / 梅 -->
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"
+             alt="Bloom in the Freeze – Winter Plum Blossom Ink Painting Print, Chinese Botanical Sumi-e Art, Zen Floral Wall Art for Resilient Spirits and Slow Interiors">
+          <rect width="300" height="400" fill="#f5f2eb"/>
+          <!-- Branch -->
+          <path d="M 80,400 Q 95,320 115,250 Q 125,200 140,160 Q 148,130 155,80" stroke="#1c1c1c" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round"/>
+          <path d="M 115,250 Q 140,230 170,218 Q 195,208 220,200" stroke="#1c1c1c" stroke-width="1.5" fill="none" opacity="0.4" stroke-linecap="round"/>
+          <path d="M 130,310 Q 160,290 195,278" stroke="#1c1c1c" stroke-width="1.2" fill="none" opacity="0.35" stroke-linecap="round"/>
+          <!-- Blossoms -->
+          <circle cx="155" cy="82" r="12" fill="#c1312a" opacity="0.7"/>
+          <circle cx="170" cy="72" r="9" fill="#c1312a" opacity="0.55"/>
+          <circle cx="143" cy="70" r="8" fill="#c1312a" opacity="0.5"/>
+          <circle cx="218" cy="202" r="10" fill="#c1312a" opacity="0.6"/>
+          <circle cx="232" cy="195" r="7" fill="#c1312a" opacity="0.45"/>
+          <circle cx="195" cy="215" r="9" fill="#c1312a" opacity="0.5"/>
+          <text x="150" y="370" font-family="'Songti SC','SimSun',serif" font-size="60"
+                text-anchor="middle" fill="#1c1c1c" opacity="0.05">梅</text>
+        </svg>
+      </div>
+      <p class="product-series">梅兰竹菊 · Four Gentlemen</p>
+      <h2 class="product-name">Bloom in the Freeze</h2>
+      <p class="product-desc">Plum blossoms open in the deepest cold. A painting for anyone who has ever had to bloom out of season.</p>
+      <div class="product-footer">
+        <span class="product-price">$24.99 · Instant Download</span>
+        <a class="product-cta" href="YOUR_ETSY_SHOP_URL" target="_blank" rel="noopener">View on Etsy</a>
+      </div>
+    </article>
+
+    <!-- Product 03: Ink Circle -->
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <!-- Placeholder SVG artwork: Moon / Circle -->
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"
+             alt="The Breath Between – Ink Circle Contemplation Print, Chinese Brush Moon Study, Sumi-e Zen Wall Art for Spaces of Deep Rest, Yoga Studio and Meditation Decor">
+          <rect width="300" height="400" fill="#f5f2eb"/>
+          <!-- Ink circle - irregular, hand-brushed feel -->
+          <path d="M 150,80 C 200,78 240,105 248,150 C 256,196 242,245 208,268 C 174,292 120,290 90,262 C 58,233 52,188 68,148 C 84,108 100,82 150,80 Z"
+                stroke="#1c1c1c" stroke-width="6" fill="none" opacity="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Inner ink wash -->
+          <ellipse cx="150" cy="178" rx="55" ry="60" fill="#1c1c1c" opacity="0.05"/>
+          <!-- Brush pressure marks -->
+          <path d="M 148,80 C 152,78 158,79 162,80" stroke="#1c1c1c" stroke-width="10" fill="none" opacity="0.5" stroke-linecap="round"/>
+          <path d="M 248,152 C 249,158 248,163 247,168" stroke="#1c1c1c" stroke-width="8" fill="none" opacity="0.4" stroke-linecap="round"/>
+          <text x="150" y="360" font-family="'Songti SC','SimSun',serif" font-size="14"
+                text-anchor="middle" fill="#1c1c1c" opacity="0.3" letter-spacing="4">一期一会</text>
+        </svg>
+      </div>
+      <p class="product-series">抽象禅墨 · Abstract Zen</p>
+      <h2 class="product-name">The Breath Between</h2>
+      <p class="product-desc">A circle drawn in a single breath. Stand in front of it long enough and you'll notice: you've stopped thinking.</p>
+      <div class="product-footer">
+        <span class="product-price">$24.99 · Instant Download</span>
+        <a class="product-cta" href="YOUR_ETSY_SHOP_URL" target="_blank" rel="noopener">View on Etsy</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <p class="about-eyebrow">About · 关于我们</p>
+    <h2 class="about-title">Echoes of Ink · 墨的回声</h2>
+    <p class="about-body">
+      Before the internet, before electricity, before glass windows — there was ink.
+      A single brush, a single breath, and the trembling of an entire world condensed into
+      one mark on white paper. Chinese ink painting is not about what you see. It is about
+      what disappears: the noise, the urgency, the performance of a modern life. Every piece
+      in Echoes of Ink was made in that tradition — not to be impressive, but to be honest.
+      The empty space is as intentional as the mark. The silence is the message.
+      You already know this. The ink just reminds you.
+    </p>
+    <!-- Seal decoration -->
+    <svg class="about-seal" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="1" y="1" width="50" height="50" fill="#c1312a" rx="2" opacity="0.82"/>
+      <text x="26" y="38" font-family="'Songti SC','SimSun',serif" font-size="28"
+            text-anchor="middle" fill="#faf9f5" opacity="0.95">墨</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <p class="cta-eyebrow">Available Now on Etsy</p>
+  <p class="cta-text">Every piece is a high-resolution digital download — 300 DPI, archival quality, ready to print in minutes, anywhere in the world.</p>
+  <a class="cta-btn" href="YOUR_ETSY_SHOP_URL" target="_blank" rel="noopener">
+    Visit the Shop · 进入店铺
+  </a>
+  <p class="cta-note">Instant download · No shipping · Print at your preferred size</p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p class="footer-logo">Echoes of Ink · 墨的回声</p>
+  <p class="footer-copy">© 2026 EchoesOfInk · All artwork original · Digital prints for personal use</p>
+</footer>
+
+</body>
+</html>

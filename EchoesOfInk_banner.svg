@@ -1,0 +1,66 @@
+<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" width="1200" height="300" role="img" aria-label="Echoes of Ink · 墨的回声 — Etsy shop banner">
+  <title>Echoes of Ink · 墨的回声</title>
+  <desc>Eastern ink painting Etsy shop banner with ink wash mountain silhouettes on rice paper background</desc>
+
+  <!-- Rice paper background -->
+  <rect width="1200" height="300" fill="#faf9f5"/>
+
+  <!-- Subtle horizontal paper grain lines -->
+  <line x1="0" y1="95"  x2="1200" y2="97"  stroke="#1c1c1c" stroke-width="0.4" opacity="0.03"/>
+  <line x1="0" y1="148" x2="1200" y2="150" stroke="#1c1c1c" stroke-width="0.3" opacity="0.025"/>
+  <line x1="0" y1="210" x2="1200" y2="212" stroke="#1c1c1c" stroke-width="0.25" opacity="0.02"/>
+
+  <!-- Far mountains — ghost silhouette, full width -->
+  <path d="M 0,235 Q 80,205 160,218 Q 240,230 330,200 Q 420,170 510,188 Q 600,205 690,180 Q 780,155 870,172 Q 960,188 1050,175 Q 1130,163 1200,178 L 1200,300 L 0,300 Z"
+        fill="#1c1c1c" opacity="0.042"/>
+
+  <!-- Mid mountains — slightly more defined -->
+  <path d="M 0,265 Q 60,248 120,255 Q 190,263 260,238 Q 330,212 400,228 Q 470,243 540,222 Q 610,200 680,218 Q 750,235 820,218 Q 890,200 960,215 Q 1030,228 1100,218 Q 1155,210 1200,222 L 1200,300 L 0,300 Z"
+        fill="#1c1c1c" opacity="0.068"/>
+
+  <!-- Near mountain — right side, strongest value -->
+  <path d="M 780,300 Q 840,258 892,218 Q 928,193 962,208 Q 1002,226 1044,268 Q 1075,292 1200,300 Z"
+        fill="#1c1c1c" opacity="0.13"/>
+
+  <!-- Dry brush texture strokes — upper right, atmospheric -->
+  <line x1="975"  y1="82"  x2="1065" y2="75"  stroke="#1c1c1c" stroke-width="0.9" opacity="0.07" stroke-linecap="round"/>
+  <line x1="998"  y1="95"  x2="1085" y2="90"  stroke="#1c1c1c" stroke-width="0.6" opacity="0.055" stroke-linecap="round"/>
+  <line x1="985"  y1="108" x2="1055" y2="106" stroke="#1c1c1c" stroke-width="0.4" opacity="0.04" stroke-linecap="round"/>
+  <line x1="1010" y1="68"  x2="1070" y2="64"  stroke="#1c1c1c" stroke-width="0.5" opacity="0.04" stroke-linecap="round"/>
+
+  <!-- Ink wash wash behind text (very subtle warmth) -->
+  <ellipse cx="185" cy="145" rx="240" ry="120" fill="#1c1c1c" opacity="0.012"/>
+
+  <!-- Main title: "Echoes of Ink" -->
+  <text x="78" y="126"
+        font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'Times New Roman', Georgia, serif"
+        font-size="62" font-style="italic" font-weight="400"
+        fill="#1c1c1c" letter-spacing="1.5" opacity="0.90">Echoes of Ink</text>
+
+  <!-- Thin rule under title -->
+  <line x1="78" y1="144" x2="310" y2="144" stroke="#1c1c1c" stroke-width="0.8" opacity="0.28"/>
+
+  <!-- Chinese subtitle -->
+  <text x="80" y="176"
+        font-family="'Songti SC', 'SimSun', 'FangSong', 'Times New Roman', serif"
+        font-size="26" font-weight="400"
+        fill="#1c1c1c" letter-spacing="8" opacity="0.58">墨的回声</text>
+
+  <!-- Tagline -->
+  <text x="80" y="210"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="13" font-weight="300"
+        fill="#1c1c1c" letter-spacing="4" opacity="0.42">EASTERN INK PAINTING  ·  DIGITAL ART PRINTS</text>
+
+  <!-- Red seal stamp -->
+  <g transform="translate(334, 104) rotate(9)">
+    <rect x="0" y="0" width="40" height="40" fill="#c1312a" rx="2" opacity="0.86"/>
+    <!-- Inner border line of seal -->
+    <rect x="3" y="3" width="34" height="34" fill="none" stroke="#faf9f5" stroke-width="0.8" rx="1" opacity="0.5"/>
+    <!-- Seal character 墨 -->
+    <text x="20" y="29"
+          font-family="'Songti SC', 'SimSun', serif"
+          font-size="22" text-anchor="middle"
+          fill="#faf9f5" opacity="0.95">墨</text>
+  </g>
+</svg>
