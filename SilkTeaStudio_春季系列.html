@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SilkTeaStudio · 春季系列 · 二十四节气</title>
+<style>
+  :root {
+    --spring-void:    #080e06;
+    --spring-deep:    #0f1a0c;
+    --spring-forest:  #1a2e14;
+    --spring-mid:     #2a4820;
+    --spring-jade:    #3a6a32;
+    --spring-blossom: #c87890;
+    --spring-petal:   #e8a0b8;
+    --spring-gold:    #c8a030;
+    --spring-mist:    #c8dcc0;
+    --spring-cream:   #eef0e8;
+    --seal:           #8b1a1a;
+    --transition: 0.35s ease;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', 'Songti SC', serif;
+    background: var(--spring-void);
+    color: var(--spring-cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── PETALS ─── */
+  .petals-container {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -30px;
+    width: 8px; height: 10px;
+    border-radius: 50% 50% 50% 0;
+    background: var(--spring-blossom);
+    opacity: 0.18;
+    animation: petalFall linear infinite;
+  }
+
+  @keyframes petalFall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.22; }
+    30%  { transform: translateY(30vh) rotate(120deg) translateX(18px); }
+    60%  { transform: translateY(60vh) rotate(240deg) translateX(-12px); opacity: 0.15; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(8px); opacity: 0; }
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 64px;
+    background: rgba(8, 14, 6, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(58, 106, 50, 0.3);
+  }
+
+  .nav-logo {
+    font-size: 1.1rem; letter-spacing: 0.08em;
+    color: var(--spring-mist); text-decoration: none; font-weight: normal;
+  }
+
+  .nav-seasons { display: flex; gap: 0.25rem; }
+
+  .season-tab {
+    padding: 0.3rem 1rem; font-size: 0.82rem; letter-spacing: 0.06em;
+    border: 1px solid transparent; background: transparent;
+    color: rgba(238, 240, 232, 0.45); cursor: pointer;
+    transition: var(--transition); text-decoration: none;
+  }
+
+  .season-tab:hover { color: var(--spring-cream); border-color: rgba(58, 106, 50, 0.4); }
+  .season-tab.active {
+    color: var(--spring-mist); border-color: var(--spring-jade);
+    background: rgba(42, 72, 32, 0.2);
+  }
+
+  /* ─── COUNTDOWN ─── */
+  .countdown-strip {
+    position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    height: 36px;
+    background: linear-gradient(135deg, var(--spring-forest) 0%, var(--spring-deep) 100%);
+    border-bottom: 1px solid rgba(58, 106, 50, 0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; letter-spacing: 0.12em;
+    color: rgba(238, 240, 232, 0.8);
+  }
+
+  .countdown-strip .accent { color: var(--spring-mist); font-weight: bold; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh; padding-top: 100px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; z-index: 1; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 30% 70%, rgba(42, 72, 32, 0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 30%, rgba(200, 120, 144, 0.08) 0%, transparent 50%),
+      linear-gradient(180deg, #040802 0%, #080e06 50%, #060b04 100%);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--spring-jade); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 6rem); line-height: 1;
+    text-align: center; margin-bottom: 1rem;
+    opacity: 0; animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-title .zh { color: var(--spring-cream); display: block; }
+  .hero-title .en {
+    color: var(--spring-mist); font-size: 0.38em;
+    letter-spacing: 0.3em; font-style: italic;
+  }
+
+  .hero-subtitle {
+    max-width: 560px; text-align: center;
+    color: rgba(238, 240, 232, 0.65); font-size: 1rem; line-height: 1.9;
+    margin: 1.5rem 0 3rem;
+    opacity: 0; animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    opacity: 0; animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .btn-primary {
+    padding: 0.9rem 2.5rem;
+    background: linear-gradient(135deg, var(--spring-mid), var(--spring-jade));
+    color: var(--spring-cream); border: none; font-family: inherit;
+    font-size: 0.9rem; letter-spacing: 0.1em; cursor: pointer;
+    transition: var(--transition); text-decoration: none; display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(42, 72, 32, 0.6);
+  }
+
+  .btn-outline {
+    padding: 0.9rem 2.5rem; border: 1px solid var(--spring-jade);
+    color: var(--spring-jade); background: transparent; font-family: inherit;
+    font-size: 0.9rem; letter-spacing: 0.1em; cursor: pointer;
+    transition: var(--transition); text-decoration: none; display: inline-block;
+  }
+
+  .btn-outline:hover { background: rgba(58, 106, 50, 0.15); transform: translateY(-2px); }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    color: rgba(238, 240, 232, 0.3); font-size: 0.75rem; letter-spacing: 0.15em;
+    animation: breathe 2.8s ease-in-out infinite;
+  }
+
+  @keyframes breathe { 0%,100%{opacity:0.3} 50%{opacity:0.75} }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SHARED ─── */
+  section { padding: 6rem 2rem; position: relative; z-index: 1; }
+
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--spring-jade); margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: normal;
+    line-height: 1.2; margin-bottom: 1rem; color: var(--spring-cream);
+  }
+
+  .section-desc {
+    max-width: 600px; color: rgba(238, 240, 232, 0.6);
+    font-size: 0.95rem; line-height: 1.9;
+  }
+
+  /* ─── INTERLUDE ─── */
+  .interlude {
+    background: linear-gradient(135deg, rgba(42, 72, 32, 0.2) 0%, rgba(15, 26, 12, 0.7) 100%);
+    border-left: 3px solid var(--spring-jade);
+    padding: 4.5rem 2rem; text-align: center; position: relative; z-index: 1;
+  }
+
+  .interlude blockquote {
+    font-size: clamp(1.1rem, 2.8vw, 1.7rem); font-style: italic;
+    color: var(--spring-cream); max-width: 700px;
+    margin: 0 auto 1rem; line-height: 1.65;
+  }
+
+  .interlude cite { font-size: 0.82rem; letter-spacing: 0.15em; color: var(--spring-mist); }
+
+  /* ─── CARDS ─── */
+  .cards-section { background: rgba(0,0,0,0.25); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem; max-width: 1100px; margin: 0 auto;
+  }
+
+  .term-card {
+    background: linear-gradient(145deg, rgba(26, 46, 20, 0.75), rgba(8, 14, 6, 0.9));
+    border: 1px solid rgba(58, 106, 50, 0.2);
+    padding: 0; position: relative; overflow: hidden;
+    transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.35s ease;
+    cursor: pointer; opacity: 0; transform: translateY(30px);
+  }
+
+  .term-card:hover { transform: translateY(-6px); border-color: rgba(58, 106, 50, 0.5); }
+  .term-card.revealed { opacity: 1; transform: translateY(0); }
+
+  /* Artwork area */
+  .card-art {
+    width: 100%; aspect-ratio: 4/3;
+    position: relative; overflow: hidden;
+    background: linear-gradient(145deg, rgba(15, 26, 12, 0.9), rgba(8, 14, 6, 0.95));
+  }
+
+  .card-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .card-index {
+    position: absolute; bottom: 12px; right: 16px;
+    font-size: 2.5rem; color: rgba(238, 240, 232, 0.06);
+    font-style: italic; letter-spacing: -0.02em; line-height: 1;
+    pointer-events: none;
+  }
+
+  .card-body { padding: 1.8rem 2rem 0; }
+
+  .card-names {
+    margin-bottom: 0.4rem; display: flex; align-items: baseline; gap: 0.6rem;
+  }
+
+  .card-zh { font-size: 1.6rem; color: var(--spring-cream); font-weight: normal; }
+
+  .card-en { font-size: 0.8rem; letter-spacing: 0.1em; color: var(--spring-mist); text-transform: uppercase; }
+
+  .card-date {
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    color: rgba(238, 240, 232, 0.35); margin-bottom: 1.2rem;
+  }
+
+  .card-story {
+    font-size: 0.9rem; color: rgba(238, 240, 232, 0.7);
+    line-height: 1.85; margin-bottom: 1.4rem;
+  }
+
+  .card-philosophy {
+    font-size: 0.82rem; color: var(--spring-mist); font-style: italic;
+    border-top: 1px solid rgba(58, 106, 50, 0.25);
+    padding-top: 1rem; margin-bottom: 0; line-height: 1.6;
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2rem 1.8rem;
+  }
+
+  .card-price { font-size: 1.1rem; color: var(--spring-gold); }
+
+  .card-buy {
+    padding: 0.5rem 1.4rem; background: transparent; border: 1px solid;
+    border-color: var(--spring-jade); color: var(--spring-jade);
+    font-family: inherit; font-size: 0.78rem; letter-spacing: 0.1em;
+    cursor: pointer; transition: var(--transition);
+  }
+
+  .card-buy:hover {
+    background: var(--spring-jade); color: var(--spring-cream);
+    transform: translateY(-2px);
+  }
+
+  /* ─── BLOSSOM VERSE ─── */
+  .blossom-section {
+    text-align: center; padding: 7rem 2rem;
+    background: radial-gradient(ellipse at 50% 50%, rgba(200, 120, 144, 0.06) 0%, transparent 65%);
+    position: relative; z-index: 1;
+  }
+
+  .blossom-glyph {
+    font-size: 4.5rem; display: block; margin: 0 auto 1.5rem;
+    animation: blossomBreath 5s ease-in-out infinite;
+  }
+
+  @keyframes blossomBreath {
+    0%,100% { filter: drop-shadow(0 0 6px rgba(200, 120, 144, 0.2)); }
+    50%      { filter: drop-shadow(0 0 20px rgba(200, 120, 144, 0.5)); }
+  }
+
+  .blossom-verse {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-style: italic;
+    color: rgba(238, 240, 232, 0.82); max-width: 520px;
+    margin: 0 auto 0.8rem; line-height: 2;
+  }
+
+  .blossom-attr { font-size: 0.8rem; letter-spacing: 0.15em; color: var(--spring-mist); }
+
+  /* ─── STATS ─── */
+  .stats-ribbon {
+    display: flex; flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--spring-forest), rgba(8, 14, 6, 0.95));
+    border-top: 1px solid rgba(58, 106, 50, 0.2);
+    border-bottom: 1px solid rgba(58, 106, 50, 0.2);
+    position: relative; z-index: 1;
+  }
+
+  .stat-item {
+    flex: 1; min-width: 180px; padding: 2.5rem 2rem; text-align: center;
+    border-right: 1px solid rgba(58, 106, 50, 0.15);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .stat-item:last-child { border-right: none; }
+  .stat-item.revealed { opacity: 1; transform: translateY(0); }
+
+  .stat-num {
+    font-size: 2.4rem; color: var(--spring-mist); display: block;
+    line-height: 1; margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem; letter-spacing: 0.12em;
+    color: rgba(238, 240, 232, 0.4); text-transform: uppercase;
+  }
+
+  /* ─── BUNDLE ─── */
+  .bundle-section {
+    padding: 7rem 2rem; text-align: center;
+    background: linear-gradient(180deg, #060b04 0%, #0a1208 50%, #060b04 100%);
+    position: relative; z-index: 1; overflow: hidden;
+  }
+
+  .bundle-section::before {
+    content: '春';
+    position: absolute; font-size: 22rem;
+    color: rgba(42, 72, 32, 0.05);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none; font-style: italic; line-height: 1;
+  }
+
+  .bundle-box {
+    position: relative; max-width: 620px; margin: 0 auto;
+    border: 1px solid rgba(58, 106, 50, 0.35); padding: 3.5rem;
+    background: rgba(26, 46, 20, 0.35); backdrop-filter: blur(8px);
+  }
+
+  .bundle-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--spring-mid); color: var(--spring-cream);
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    padding: 0.35rem 1.2rem; white-space: nowrap;
+  }
+
+  .bundle-title {
+    font-size: 1.6rem; font-weight: normal;
+    color: var(--spring-cream); margin-bottom: 0.5rem;
+  }
+
+  .bundle-subtitle {
+    font-size: 0.85rem; color: rgba(238, 240, 232, 0.45);
+    letter-spacing: 0.08em; margin-bottom: 2rem;
+  }
+
+  .bundle-items {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    justify-content: center; margin-bottom: 2.5rem;
+  }
+
+  .bundle-item {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(58, 106, 50, 0.3);
+    font-size: 0.8rem; color: rgba(238, 240, 232, 0.65); letter-spacing: 0.06em;
+  }
+
+  .bundle-original {
+    font-size: 0.9rem; color: rgba(238, 240, 232, 0.35);
+    text-decoration: line-through; margin-bottom: 0.3rem;
+  }
+
+  .bundle-price { font-size: 2.4rem; color: var(--spring-gold); line-height: 1; }
+
+  .bundle-save {
+    font-size: 0.78rem; color: var(--spring-mist);
+    letter-spacing: 0.1em; margin-top: 0.4rem; margin-bottom: 2rem;
+  }
+
+  /* ─── ALL SEASONS ─── */
+  .all-seasons {
+    padding: 5rem 2rem; background: linear-gradient(135deg, #060b04, #0a1208);
+    text-align: center; position: relative; z-index: 1;
+    border-top: 1px solid rgba(58, 106, 50, 0.2);
+  }
+
+  .all-seasons-title {
+    font-size: clamp(1.4rem, 3vw, 2rem); font-weight: normal;
+    color: var(--spring-cream); margin-bottom: 0.6rem;
+  }
+
+  .all-seasons-sub {
+    font-size: 0.85rem; color: rgba(238, 240, 232, 0.4);
+    letter-spacing: 0.1em; margin-bottom: 2.5rem;
+  }
+
+  .seasons-nav { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .season-link {
+    padding: 0.7rem 1.8rem; border: 1px solid rgba(238, 240, 232, 0.18);
+    color: rgba(238, 240, 232, 0.55); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.08em; transition: var(--transition);
+  }
+
+  .season-link:hover {
+    border-color: var(--spring-mist); color: var(--spring-mist);
+    background: rgba(58, 106, 50, 0.1);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--spring-void);
+    border-top: 1px solid rgba(58, 106, 50, 0.18);
+    padding: 3.5rem 2rem; text-align: center; position: relative; z-index: 1;
+  }
+
+  .footer-logo { font-size: 1.2rem; color: var(--spring-mist); letter-spacing: 0.15em; margin-bottom: 1rem; }
+
+  .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+
+  .footer-links a {
+    color: rgba(238, 240, 232, 0.38); text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.08em; transition: color 0.25s;
+  }
+
+  .footer-links a:hover { color: var(--spring-mist); }
+
+  .footer-copy { font-size: 0.75rem; color: rgba(238, 240, 232, 0.22); letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+
+<div class="petals-container" id="petalsContainer"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">SilkTeaStudio · 丝茶工坊</a>
+  <div class="nav-seasons">
+    <a class="season-tab active" href="#">春 Spring</a>
+    <a class="season-tab" href="SilkTeaStudio_夏季系列.html">夏 Summer</a>
+    <a class="season-tab" href="SilkTeaStudio_秋季系列.html">秋 Autumn</a>
+    <a class="season-tab" href="SilkTeaStudio_冬季系列.html">冬 Winter</a>
+    <a class="season-tab" href="SilkTeaStudio_敦煌系列.html">敦煌</a>
+  </div>
+</nav>
+
+<!-- COUNTDOWN -->
+<div class="countdown-strip" id="countdownStrip">
+  <span>正在计算节气倒计时…</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">二十四节气 · 春季系列</p>
+  <h1 class="hero-title">
+    <span class="zh">春生六节</span>
+    <span class="en">Six Seasons of Spring</span>
+  </h1>
+  <p class="hero-subtitle">
+    一阳始生，万物萌动。<br>
+    从立春第一声惊蛰，到谷雨最后的细雨，<br>
+    六幅水墨，凝住春天最不可言说的苏醒时刻。
+  </p>
+  <div class="hero-cta">
+    <a class="btn-primary" href="#collection">探索春藏 · Explore Collection</a>
+    <a class="btn-outline" href="#bundle">完整套装 · Complete Set</a>
+  </div>
+  <div class="scroll-indicator">↓ scroll</div>
+</section>
+
+<!-- INTERLUDE -->
+<div class="interlude">
+  <blockquote>
+    "春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。"
+  </blockquote>
+  <cite>— 孟浩然《春晓》· Meng Haoran, "Spring Dawn" · Tang Dynasty</cite>
+</div>
+
+<!-- STATS -->
+<div class="stats-ribbon">
+  <div class="stat-item" data-delay="0">
+    <span class="stat-num">6</span>
+    <span class="stat-label">Spring Solar Terms</span>
+  </div>
+  <div class="stat-item" data-delay="100">
+    <span class="stat-num">92</span>
+    <span class="stat-label">Days of Spring</span>
+  </div>
+  <div class="stat-item" data-delay="200">
+    <span class="stat-num">立春</span>
+    <span class="stat-label">The First Breath</span>
+  </div>
+  <div class="stat-item" data-delay="300">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Digital · Never Fades</span>
+  </div>
+</div>
+
+<!-- CARDS -->
+<section class="cards-section" id="collection">
+  <div style="max-width:1100px; margin:0 auto 4rem;">
+    <p class="section-label">六节精选</p>
+    <h2 class="section-title">春季二十四节气水墨系列</h2>
+    <p class="section-desc">冬眠结束，大地第一次伸懒腰——六幅水墨，捕捉那些只有在春天才看得见的，生命苏醒时最细微的颤动。</p>
+  </div>
+  <div class="cards-grid">
+
+    <!-- 立春 -->
+    <div class="term-card">
+      <div class="card-art">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 85,148 Q 88,118 92,88 Q 95,62 100,38 Q 103,22 106,8" stroke="#8ac88a" stroke-width="2" fill="none" opacity="0.5" stroke-linecap="round"/>
+          <path d="M 100,38 Q 118,28 136,24" stroke="#8ac88a" stroke-width="1.3" fill="none" opacity="0.38" stroke-linecap="round"/>
+          <path d="M 95,68 Q 78,58 62,55"   stroke="#8ac88a" stroke-width="1.2" fill="none" opacity="0.32" stroke-linecap="round"/>
+          <path d="M 93,95 Q 110,85 128,83"  stroke="#8ac88a" stroke-width="1"   fill="none" opacity="0.28" stroke-linecap="round"/>
+          <circle cx="136" cy="24" r="4" fill="#d4a0b8" opacity="0.55"/>
+          <circle cx="146" cy="20" r="3" fill="#d4a0b8" opacity="0.45"/>
+          <circle cx="138" cy="14" r="3" fill="#d4a0b8" opacity="0.45"/>
+          <circle cx="148" cy="29" r="2.5" fill="#d4a0b8" opacity="0.4"/>
+          <circle cx="128" cy="18" r="2.5" fill="#d4a0b8" opacity="0.38"/>
+          <circle cx="63"  cy="55" r="3.5" fill="#d4a0b8" opacity="0.45"/>
+          <circle cx="54"  cy="50" r="2.5" fill="#d4a0b8" opacity="0.38"/>
+          <circle cx="55"  cy="61" r="2.5" fill="#d4a0b8" opacity="0.35"/>
+          <line x1="35" y1="138" x2="165" y2="136" stroke="#8ac88a" stroke-width="0.5" opacity="0.18"/>
+        </svg>
+        <span class="card-index">01</span>
+      </div>
+      <div class="card-body">
+        <div class="card-names">
+          <span class="card-zh">立春</span>
+          <span class="card-en">Start of Spring</span>
+        </div>
+        <p class="card-date">约 2027年2月4日</p>
+        <p class="card-story">
+          立春，一阳初升。不是爆炸式的宣告，而是最轻的一声提醒——冰下有水在动，枝梢有什么在积蓄。
+          水墨以最细的笔触点上第一朵花苞，粉红如一点心跳，在全幅的墨色枯枝中几乎可以忽视。正因如此，才无法忽视。
+        </p>
+        <p class="card-philosophy">"东风解冻，蛰虫始振。" — 最细小的改变，预示最深远的转变。</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 雨水 -->
+    <div class="term-card">
+      <div class="card-art">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="100" cy="100" rx="55" ry="35" fill="none" stroke="#8ac8d0" stroke-width="1" opacity="0.3"/>
+          <ellipse cx="100" cy="100" rx="38" ry="24" fill="none" stroke="#8ac8d0" stroke-width="0.8" opacity="0.22"/>
+          <ellipse cx="100" cy="100" rx="20" ry="13" fill="none" stroke="#8ac8d0" stroke-width="0.7" opacity="0.18"/>
+          <circle  cx="100" cy="100" r="4"  fill="#8ac8d0" opacity="0.4"/>
+          <line x1="58"  y1="18"  x2="54"  y2="42"  stroke="#8ac8d0" stroke-width="0.7" opacity="0.28" stroke-linecap="round"/>
+          <line x1="78"  y1="8"   x2="74"  y2="35"  stroke="#8ac8d0" stroke-width="0.6" opacity="0.24" stroke-linecap="round"/>
+          <line x1="100" y1="5"   x2="96"  y2="30"  stroke="#8ac8d0" stroke-width="0.8" opacity="0.3"  stroke-linecap="round"/>
+          <line x1="122" y1="10"  x2="118" y2="36"  stroke="#8ac8d0" stroke-width="0.6" opacity="0.24" stroke-linecap="round"/>
+          <line x1="142" y1="20"  x2="138" y2="44"  stroke="#8ac8d0" stroke-width="0.7" opacity="0.26" stroke-linecap="round"/>
+          <line x1="42"  y1="35"  x2="38"  y2="58"  stroke="#8ac8d0" stroke-width="0.5" opacity="0.18" stroke-linecap="round"/>
+          <line x1="160" y1="32"  x2="156" y2="55"  stroke="#8ac8d0" stroke-width="0.5" opacity="0.18" stroke-linecap="round"/>
+          <ellipse cx="100" cy="115" rx="72" ry="18" fill="none" stroke="#8ac8d0" stroke-width="0.5" opacity="0.14"/>
+          <ellipse cx="100" cy="128" rx="85" ry="20" fill="none" stroke="#8ac8d0" stroke-width="0.4" opacity="0.09"/>
+        </svg>
+        <span class="card-index">02</span>
+      </div>
+      <div class="card-body">
+        <div class="card-names">
+          <span class="card-zh">雨水</span>
+          <span class="card-en">Rain Water</span>
+        </div>
+        <p class="card-date">约 2027年2月19日</p>
+        <p class="card-story">
+          雪转为雨——这是春天给大地的第一封信。水墨以淡墨渲染一片寂静的水面，
+          雨滴落下，圆圈向外扩散，一圈套一圈，像生命被轻轻唤醒时的涟漪。
+          整幅画里没有植物，只有水与雨的对话，却是最完整的春意。
+        </p>
+        <p class="card-philosophy">"好雨知时节，当春乃发生。" — 杜甫 · 懂时机，是最高的智慧。</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 惊蛰 -->
+    <div class="term-card">
+      <div class="card-art">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 100,10 L 96,55 L 100,60 L 104,55 Z" fill="#c8c040" opacity="0.35"/>
+          <path d="M 96,55 Q 72,60 55,75" stroke="#c8c040" stroke-width="1.5" fill="none" opacity="0.3" stroke-linecap="round"/>
+          <path d="M 104,55 Q 128,60 145,75" stroke="#c8c040" stroke-width="1.5" fill="none" opacity="0.3" stroke-linecap="round"/>
+          <path d="M 96,55 Q 68,58 52,68"  stroke="#c8c040" stroke-width="0.8" fill="none" opacity="0.2" stroke-linecap="round"/>
+          <path d="M 104,55 Q 132,58 148,68" stroke="#c8c040" stroke-width="0.8" fill="none" opacity="0.2" stroke-linecap="round"/>
+          <ellipse cx="100" cy="118" rx="30" ry="18" fill="#3a6a32" opacity="0.2"/>
+          <ellipse cx="100" cy="116" rx="26" ry="15" fill="none" stroke="#8ac88a" stroke-width="1" opacity="0.4"/>
+          <path d="M 88,110 Q 100,105 112,110 Q 118,118 112,124 Q 100,128 88,124 Q 82,118 88,110 Z" fill="#8ac88a" opacity="0.25"/>
+          <circle cx="94"  cy="114" r="2" fill="#8ac88a" opacity="0.5"/>
+          <circle cx="106" cy="114" r="2" fill="#8ac88a" opacity="0.5"/>
+          <path d="M 94,122 Q 100,125 106,122" stroke="#8ac88a" stroke-width="0.8" fill="none" opacity="0.4" stroke-linecap="round"/>
+          <line x1="85"  cy="108" x1="80"  y1="100" x2="85"  y2="108" stroke="#8ac88a" stroke-width="0.8" opacity="0.3" stroke-linecap="round"/>
+          <line x1="115" cy="108" x1="120" y1="100" x2="115" y2="108" stroke="#8ac88a" stroke-width="0.8" opacity="0.3" stroke-linecap="round"/>
+          <line x1="20"  y1="138" x2="180" y2="136" stroke="#8ac88a" stroke-width="0.6" opacity="0.2"/>
+        </svg>
+        <span class="card-index">03</span>
+      </div>
+      <div class="card-body">
+        <div class="card-names">
+          <span class="card-zh">惊蛰</span>
+          <span class="card-en">Awakening of Insects</span>
+        </div>
+        <p class="card-date">约 2027年3月6日</p>
+        <p class="card-story">
+          春雷一声，万虫苏醒。蛰伏半年的生命，在这一刻全部收到了同一封信：醒来。
+          水墨以淡金色笔触写闪电，以嫩绿写破土而出的青蛙——
+          这幅画想捕捉的不是雷，而是那一声雷之后，大地里沉默的万物同时抬头的那一刻。
+        </p>
+        <p class="card-philosophy">"春雷响，万物长。" — 外在的一声震动，唤醒内在所有已准备好的。</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 春分 -->
+    <div class="term-card">
+      <div class="card-art">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="0" y1="75" x2="200" y2="75" stroke="#8ac88a" stroke-width="0.6" opacity="0.2"/>
+          <rect x="0" y="75" width="200" height="75" fill="#0f1a0c" opacity="0.25"/>
+          <circle cx="100" cy="75" r="28" fill="#c8a030" opacity="0.1"/>
+          <circle cx="100" cy="75" r="24" fill="none" stroke="#c8a030" stroke-width="1.2" opacity="0.45"/>
+          <path d="M 58,60 Q 70,48 82,56 Q 88,62 82,72 Q 70,78 58,68 Q 52,62 58,60 Z" fill="#8ac88a" opacity="0.28" transform="rotate(-30 70 64)"/>
+          <path d="M 58,60 Q 70,48 82,56 Q 88,62 82,72 Q 70,78 58,68 Q 52,62 58,60 Z" fill="none" stroke="#8ac88a" stroke-width="0.8" opacity="0.4" transform="rotate(-30 70 64)"/>
+          <path d="M 52,56 Q 48,44 52,38" stroke="#8ac88a" stroke-width="1" fill="none" opacity="0.35" stroke-linecap="round" transform="rotate(-30 70 64)"/>
+          <path d="M 118,60 Q 130,48 142,56 Q 148,62 142,72 Q 130,78 118,68 Q 112,62 118,60 Z" fill="#8ac88a" opacity="0.22" transform="rotate(30 130 64)"/>
+          <path d="M 112,56 Q 108,44 112,38" stroke="#8ac88a" stroke-width="1" fill="none" opacity="0.3" stroke-linecap="round" transform="rotate(30 130 64)"/>
+          <line x1="25" y1="128" x2="175" y2="126" stroke="#8ac88a" stroke-width="0.5" opacity="0.18"/>
+          <path d="M 20,98 Q 60,90 100,94 Q 140,98 180,90" stroke="#8ac88a" stroke-width="0.6" fill="none" opacity="0.18" stroke-linecap="round"/>
+        </svg>
+        <span class="card-index">04</span>
+      </div>
+      <div class="card-body">
+        <div class="card-names">
+          <span class="card-zh">春分</span>
+          <span class="card-en">Spring Equinox</span>
+        </div>
+        <p class="card-date">约 2027年3月20日</p>
+        <p class="card-story">
+          春分，昼夜均等，阴阳相半。不偏不倚——这在中国哲学中是最理想的状态。
+          水墨以一条极细的水平线将画面一分为二：上方是金色圆日，下方是青绿山野，
+          两只燕子分飞两侧，是大自然亲手示范什么叫"平衡"。
+        </p>
+        <p class="card-philosophy">"春分者，阴阳相半也，故昼夜均而寒暑平。" — 平衡，不是静止，而是动态的完美。</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 清明 -->
+    <div class="term-card">
+      <div class="card-art">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 100,0 Q 102,18 105,35 Q 108,52 112,68 Q 116,85 118,105 Q 120,120 118,148" stroke="#8ac88a" stroke-width="1.8" fill="none" opacity="0.45" stroke-linecap="round"/>
+          <path d="M 100,20 Q 88,30 78,38 Q 65,48 55,52" stroke="#8ac88a" stroke-width="1" fill="none" opacity="0.35" stroke-linecap="round"/>
+          <path d="M 102,35 Q 115,42 125,46 Q 140,52 152,52" stroke="#8ac88a" stroke-width="1" fill="none" opacity="0.32" stroke-linecap="round"/>
+          <path d="M 104,52 Q 90,60 78,66 Q 64,73 52,72" stroke="#8ac88a" stroke-width="0.9" fill="none" opacity="0.28" stroke-linecap="round"/>
+          <path d="M 107,68 Q 120,74 132,78 Q 148,83 162,80" stroke="#8ac88a" stroke-width="0.9" fill="none" opacity="0.25" stroke-linecap="round"/>
+          <path d="M 110,85 Q 96,90 82,96 Q 66,103 50,100" stroke="#8ac88a" stroke-width="0.8" fill="none" opacity="0.22" stroke-linecap="round"/>
+          <line x1="42"  y1="28"  x2="38"  y2="52"  stroke="#8ac8d0" stroke-width="0.5" opacity="0.2" stroke-linecap="round"/>
+          <line x1="62"  y1="15"  x2="58"  y2="40"  stroke="#8ac8d0" stroke-width="0.4" opacity="0.16" stroke-linecap="round"/>
+          <line x1="145" y1="20"  x2="141" y2="44"  stroke="#8ac8d0" stroke-width="0.5" opacity="0.18" stroke-linecap="round"/>
+          <line x1="165" y1="30"  x2="161" y2="55"  stroke="#8ac8d0" stroke-width="0.4" opacity="0.15" stroke-linecap="round"/>
+          <path d="M 0,128 Q 50,122 100,126 Q 150,130 200,123" stroke="#8ac8d0" stroke-width="0.5" fill="none" opacity="0.18"/>
+        </svg>
+        <span class="card-index">05</span>
+      </div>
+      <div class="card-body">
+        <div class="card-names">
+          <span class="card-zh">清明</span>
+          <span class="card-en">Clear and Bright</span>
+        </div>
+        <p class="card-date">约 2027年4月5日</p>
+        <p class="card-story">
+          清明时节雨纷纷。中国人在这一天扫墓祭祖，在新生的春天里记住逝去的人。
+          水墨画一株柳树：垂条千万，每一根都是轻轻飘动的思念。雨线与柳条交织，
+          是自然界最温柔的悼念，也是最诗意的告别。
+        </p>
+        <p class="card-philosophy">"清明时节雨纷纷，路上行人欲断魂。" — 悲与美，在这一天永远共存。</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- 谷雨 -->
+    <div class="term-card">
+      <div class="card-art">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 55,148 Q 56,130 57,112 Q 58,95 60,78" stroke="#8ac88a" stroke-width="1.4" fill="none" opacity="0.42" stroke-linecap="round"/>
+          <path d="M 80,148 Q 81,128 82,108 Q 83,90 86,72" stroke="#8ac88a" stroke-width="1.4" fill="none" opacity="0.42" stroke-linecap="round"/>
+          <path d="M 105,148 Q 106,126 108,105 Q 110,86 113,68" stroke="#8ac88a" stroke-width="1.4" fill="none" opacity="0.42" stroke-linecap="round"/>
+          <path d="M 130,148 Q 131,130 133,112 Q 135,94 138,76" stroke="#8ac88a" stroke-width="1.3" fill="none" opacity="0.38" stroke-linecap="round"/>
+          <path d="M 57,112 Q 50,105 46,96" stroke="#8ac88a" stroke-width="0.8" fill="none" opacity="0.3" stroke-linecap="round"/>
+          <path d="M 57,112 Q 64,106 68,98" stroke="#8ac88a" stroke-width="0.8" fill="none" opacity="0.3" stroke-linecap="round"/>
+          <path d="M 82,108 Q 75,101 71,92" stroke="#8ac88a" stroke-width="0.8" fill="none" opacity="0.28" stroke-linecap="round"/>
+          <path d="M 82,108 Q 89,102 93,94" stroke="#8ac88a" stroke-width="0.8" fill="none" opacity="0.28" stroke-linecap="round"/>
+          <path d="M 108,105 Q 101,98 97,89" stroke="#8ac88a" stroke-width="0.8" fill="none" opacity="0.26" stroke-linecap="round"/>
+          <path d="M 108,105 Q 115,99 119,91" stroke="#8ac88a" stroke-width="0.8" fill="none" opacity="0.26" stroke-linecap="round"/>
+          <path d="M 133,112 Q 126,105 122,96" stroke="#8ac88a" stroke-width="0.7" fill="none" opacity="0.24" stroke-linecap="round"/>
+          <path d="M 133,112 Q 140,106 144,98" stroke="#8ac88a" stroke-width="0.7" fill="none" opacity="0.24" stroke-linecap="round"/>
+          <line x1="48"  y1="28"  x2="45"  y2="50"  stroke="#8ac8d0" stroke-width="0.6" opacity="0.22" stroke-linecap="round"/>
+          <line x1="68"  y1="18"  x2="65"  y2="42"  stroke="#8ac8d0" stroke-width="0.5" opacity="0.18" stroke-linecap="round"/>
+          <line x1="90"  y1="12"  x2="87"  y2="38"  stroke="#8ac8d0" stroke-width="0.6" opacity="0.22" stroke-linecap="round"/>
+          <line x1="115" y1="16"  x2="112" y2="40"  stroke="#8ac8d0" stroke-width="0.5" opacity="0.18" stroke-linecap="round"/>
+          <line x1="140" y1="22"  x2="137" y2="46"  stroke="#8ac8d0" stroke-width="0.6" opacity="0.20" stroke-linecap="round"/>
+          <line x1="162" y1="30"  x2="159" y2="54"  stroke="#8ac8d0" stroke-width="0.5" opacity="0.16" stroke-linecap="round"/>
+          <line x1="20"  y1="140" x2="180" y2="138" stroke="#8ac88a" stroke-width="0.5" opacity="0.18"/>
+        </svg>
+        <span class="card-index">06</span>
+      </div>
+      <div class="card-body">
+        <div class="card-names">
+          <span class="card-zh">谷雨</span>
+          <span class="card-en">Grain Rain</span>
+        </div>
+        <p class="card-date">约 2027年4月20日</p>
+        <p class="card-story">
+          谷雨，春季的最后一节，也是最丰盈的一节。雨生百谷——这场雨不只是水，
+          是大地给所有种子的最后一次喂食，在夏天到来之前。
+          水墨写嫩苗成排，雨线穿插其中，笔触轻盈而饱满，是整个春天最后的慷慨。
+        </p>
+        <p class="card-philosophy">"春雨贵如油。" — 恰好时机的给予，比给予本身更珍贵。</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">$24.99</span>
+        <button class="card-buy">收藏此画 · Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BLOSSOM VERSE -->
+<div class="blossom-section">
+  <span class="blossom-glyph">🌸</span>
+  <p class="blossom-verse">
+    "等闲识得东风面，<br>
+    万紫千红总是春。"
+  </p>
+  <p class="blossom-attr">— 朱熹《春日》· Zhu Xi · Song Dynasty</p>
+</div>
+
+<!-- BUNDLE -->
+<section class="bundle-section" id="bundle">
+  <div class="bundle-box">
+    <div class="bundle-badge">SPRING COMPLETE COLLECTION</div>
+    <h2 class="bundle-title">春生六节 · 完整收藏套装</h2>
+    <p class="bundle-subtitle">Six Prints · Instant Download · 300 DPI · Multiple Sizes</p>
+    <div class="bundle-items">
+      <span class="bundle-item">🌱 立春</span>
+      <span class="bundle-item">🌧️ 雨水</span>
+      <span class="bundle-item">⚡ 惊蛰</span>
+      <span class="bundle-item">☯️ 春分</span>
+      <span class="bundle-item">🌿 清明</span>
+      <span class="bundle-item">🌾 谷雨</span>
+    </div>
+    <p class="bundle-original">单独购买 $149.94</p>
+    <p class="bundle-price">$99</p>
+    <p class="bundle-save">节省 $50.94 · Save 34%</p>
+    <a class="btn-primary" href="#" style="margin-top:0.5rem;">收藏完整春季 · Get Complete Set</a>
+  </div>
+</section>
+
+<!-- ALL SEASONS -->
+<div class="all-seasons">
+  <h2 class="all-seasons-title">四季完整收藏 · All Seasons Collection</h2>
+  <p class="all-seasons-sub">春 · 夏 · 秋 · 冬 · 敦煌 — 完整的东方水墨世界</p>
+  <div class="seasons-nav">
+    <a class="season-link" href="SilkTeaStudio_夏季系列.html">🌿 夏季系列</a>
+    <a class="season-link" href="SilkTeaStudio_秋季系列.html">🍁 秋季系列</a>
+    <a class="season-link" href="SilkTeaStudio_冬季系列.html">❄️ 冬季系列</a>
+    <a class="season-link" href="SilkTeaStudio_敦煌系列.html">✨ 敦煌系列</a>
+    <a class="season-link" href="chinese_zodiac_1.html">🐉 生肖计算器</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">SilkTeaStudio · 丝茶工坊</p>
+  <div class="footer-links">
+    <a href="SilkTeaStudio_高级版店铺页面_优化版.html">主页 Home</a>
+    <a href="SilkTeaStudio_夏季系列.html">夏季系列</a>
+    <a href="SilkTeaStudio_秋季系列.html">秋季系列</a>
+    <a href="SilkTeaStudio_冬季系列.html">冬季系列</a>
+    <a href="SilkTeaStudio_敦煌系列.html">敦煌系列</a>
+  </div>
+  <p class="footer-copy">© 2026 SilkTeaStudio · All artwork original · Digital prints for personal use</p>
+</footer>
+
+<script>
+// ─── PETALS ───
+(function() {
+  const container = document.getElementById('petalsContainer');
+  const COUNT = 22;
+  for (let i = 0; i < COUNT; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const hue = 320 + Math.random() * 30;
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      animation-duration: ${10 + Math.random() * 14}s;
+      animation-delay: ${Math.random() * 14}s;
+      opacity: ${0.1 + Math.random() * 0.15};
+      background: hsl(${hue}, 60%, 75%);
+      transform: rotate(${Math.random() * 360}deg);
+    `;
+    container.appendChild(p);
+  }
+})();
+
+// ─── COUNTDOWN ───
+(function() {
+  const SPRING_2027 = [
+    { name: '立春', en: 'Start of Spring',       date: new Date(2027, 1,  4) },
+    { name: '雨水', en: 'Rain Water',             date: new Date(2027, 1, 19) },
+    { name: '惊蛰', en: 'Awakening of Insects',   date: new Date(2027, 2,  6) },
+    { name: '春分', en: 'Spring Equinox',         date: new Date(2027, 2, 20) },
+    { name: '清明', en: 'Clear and Bright',       date: new Date(2027, 3,  5) },
+    { name: '谷雨', en: 'Grain Rain',             date: new Date(2027, 3, 20) },
+  ];
+  const strip = document.getElementById('countdownStrip');
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+
+  for (const term of SPRING_2027) {
+    const diff = Math.ceil((term.date - today) / 86400000);
+    if (diff > 0) {
+      strip.innerHTML = '<span class="accent">' + term.name + ' · ' + term.en + '</span>'
+        + '&nbsp;&nbsp;arrives in&nbsp;&nbsp;<span class="accent">' + diff + ' days</span>'
+        + '&nbsp;&nbsp;·&nbsp;&nbsp;春季系列 现已上架';
+      return;
+    }
+  }
+  strip.innerHTML = '春季系列已全部上架 · <span class="accent">春生六节</span> 完整收藏中';
+})();
+
+// ─── SCROLL REVEAL ───
+(function() {
+  const cards = document.querySelectorAll('.term-card');
+  const stats = document.querySelectorAll('.stat-item');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      setTimeout(() => el.classList.add('revealed'), parseInt(el.dataset.delay || 0));
+      io.unobserve(el);
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach((card, i) => {
+    card.style.transitionDelay = i * 80 + 'ms';
+    io.observe(card);
+  });
+  stats.forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
